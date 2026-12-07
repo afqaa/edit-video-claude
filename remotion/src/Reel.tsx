@@ -1,5 +1,8 @@
 import React from "react";
-import { AbsoluteFill, Audio, OffthreadVideo, Sequence, Series, interpolate, staticFile, useCurrentFrame, spring } from "remotion";
+import { AbsoluteFill, Audio, OffthreadVideo, Sequence, Series, getInputProps, interpolate, staticFile, useCurrentFrame, spring } from "remotion";
+
+/* render with --props='{"noVo":true}' for a draft without the AI voice */
+const NO_VO = Boolean((getInputProps() as { noVo?: boolean }).noVo);
 import { SHOTS, TOTAL, at, end, S, HOOK_IMPACT, VO, wordAt, speaking } from "./timeline";
 import { Burst, C, Flash, Itinerary, Kinetic, Line, Scrim, Window, useIn, useOut } from "./graphics";
 import { Card, Chip, Confetti, GemSticker, Hearts, LightLeak, P, PinDrop, Rain, Sparkles, Tick, Wipe } from "./mg";
@@ -57,7 +60,7 @@ const Footage: React.FC = () => {
           <Series.Sequence key={i} durationInFrames={s.frames}>
             <OffthreadVideo
               src={staticFile(s.src)}
-              volume={(fr) => baseVol(i) * (speaking(at(i) + fr) ? 0.35 : 1)}
+              volume={(fr) => baseVol(i) * (!NO_VO && speaking(at(i) + fr) ? 0.35 : 1)}
               style={{ width: 1080, height: 1920 }}
             />
           </Series.Sequence>
@@ -339,7 +342,7 @@ export const Reel: React.FC = () => (
     </Window>
 
     {/* VOICEOVER */}
-    {Object.values(VO).map((v) => (
+    {!NO_VO && Object.values(VO).map((v) => (
       <Sequence key={v.id} from={v.from} durationInFrames={v.to - v.from + 6}>
         <Audio src={staticFile(`vo/${v.id}.wav`)} volume={1} />
       </Sequence>
