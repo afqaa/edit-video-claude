@@ -21,7 +21,7 @@ DARK = "eq=brightness=0.05:gamma=1.18:contrast=1.06,hqdn3d=2:2:4:4"    # theatre
 
 # (clip, start, end, options)  options: speed, fix, push (slow push-in), mute
 SHOTS = [
-    ("3804", 1.5, 3.1, {}),                       # HOOK slide into ball pit
+    ("3804", 1.9, 3.1, {}),                       # HOOK slide into ball pit (starts mid-slide)
     ("3808", 9.0, 10.6, {"fix": YELLOW}),         # HOOK runs to camera laughing
     ("3760", 0.0, 1.5, {"push": True}),           # MyToday signage
     ("3762", 0.0, 1.4, {}),                       # wristband
@@ -110,6 +110,14 @@ run(["ffmpeg", "-v", "error", "-y", "-ss", f"{ft}", "-i", os.path.join(FOOT, f"I
 segs.append(out); times.append(("freeze", t, t + hold)); t += hold
 TOTAL = t
 print(f"TOTAL {TOTAL:.2f}s")
+
+# manifest of graded shots, used by the Remotion project
+import json
+json.dump([{"file": os.path.basename(s), "clip": c, "start": round(a, 3), "end": round(b, 3)}
+           for s, (c, a, b) in zip(segs, times)],
+          open(os.path.join(WORK, "manifest.json"), "w"), indent=1)
+if os.environ.get("SEGMENTS_ONLY"):
+    sys.exit(0)
 
 lst = os.path.join(WORK, "list.txt")
 open(lst, "w").write("".join(f"file '{s}'\n" for s in segs))

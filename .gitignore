@@ -1,3 +1,6 @@
 output/
 *.mp4
 *.MOV
+remotion/node_modules/
+remotion/out/
+remotion/public/clips/
