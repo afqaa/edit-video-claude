@@ -26,10 +26,10 @@ export const S = {
   legoIn: 12, legoBuild: 13,
   artPencil: 14, artTeacher: 15, artProud: 16,
   bakeStudio: 17, bakeClass: 18,
-  theatre: 19, popcorn: 20, theatreSelfie: 21,
-  drinks: 22, sip: 23,
-  consult: 24, points: 25, library: 26, cafe: 27, lounge: 28,
-  dance: 29, endBg: 30,
+  theatre: 19, screen: 20, popcorn: 21, theatreSelfie: 22,
+  drinks: 23, sip: 24,
+  consult: 25, points: 26, library: 27, cafe: 28, lounge: 29,
+  dance: 30, endBg: 31,
 };
 
 /** where the slide hits the ball pit inside shot 0 (0.8 s in) */

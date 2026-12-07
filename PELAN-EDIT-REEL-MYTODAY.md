@@ -160,7 +160,7 @@ Pembetulan khas:
 
 - **Muka staf:** perunding (3770) dan cikgu art (3820, hanya tangan yang digunakan) mungkin kelihatan. Sahkan dengan MyToday sama ada okay untuk iklan berbayar.
 - **Keluarga lain:** 3842 hanya guna 0:00–0:01.6 (sebelum orang lain masuk frame). Klip 3843 **tidak digunakan** sebab ramai kanak-kanak lain.
-- **Skrin wayang:** klip 3827 (skrin filem) tidak digunakan, untuk elak isu hak cipta filem dalam iklan.
+- **Skrin wayang:** klip 3827 (skrin filem, 1.3s) dimasukkan semula atas permintaan. Filem di skrin mungkin ada hak cipta. Sahkan dengan MyToday sebelum guna untuk iklan berbayar.
 
 ---
 
