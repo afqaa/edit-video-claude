@@ -169,3 +169,18 @@ Pembetulan khas:
 1. **Ketibaan:** 3760 (papan tanda) + 3762 (gelang). Sticker lokasi Atria Shopping Gallery + tag @mytodayofficial.
 2. **Playground fun:** 3800 (selfie dalam ball pit) atau 3808 (anak lari ketawa). Sticker poll: "Anak korang suka ball pit atau trampoline?"
 3. **Tawaran:** 3770 (konsultasi) + teks 1,000 Welcome Points. Sticker link ke app MyToday Family atau Linktree MyToday.
+
+---
+
+## 10. Draf yang telah dirender (`output/MyToday_Reel_Draf.mp4`)
+
+59.7 saat · 1080×1920 · 30fps · bunyi asal sahaja (muzik ditambah kemudian di CapCut).
+Dirender dengan `render/build_reel.py` (potongan + gred warna) dan `render/text.js` (grafik teks).
+
+Perubahan berbanding pelan asal (ikut maklum balas):
+- **Baking:** 3842 (studio, 1.5s) + **3843** (kelas baking berjalan, 2.0–3.6s)
+- **Movie:** ditambah **3827** (skrin wayang, 1.2s)
+- **Art:** 3820 guna 6.5–8.5s (cikgu kelihatan membimbing)
+- **Hook:** 3808 guna 9.0–10.6s (selepas 10.6s rakaman kabur)
+- **Terjun ball pit (3797):** slow-motion 0.5x di saat terjun
+- Shot 3836 dibuang untuk kekalkan durasi bawah 60 saat
