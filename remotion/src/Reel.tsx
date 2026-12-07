@@ -1,6 +1,7 @@
 import React from "react";
 import { AbsoluteFill, Audio, OffthreadVideo, Sequence, Series, interpolate, staticFile, useCurrentFrame, spring } from "remotion";
-import { SHOTS, TOTAL, at, end, S, HOOK_IMPACT, VO, word, speaking } from "./timeline";
+import { SHOTS, TOTAL, at, end, S, HOOK_IMPACT, VO, wordAt, speaking } from "./timeline";
+import { Captions } from "./Captions";
 import { Burst, C, ClockRing, Counter, Flash, Itinerary, Kinetic, Line, Pill, Scrim, Stamp, Window, useIn, useOut } from "./graphics";
 
 export const TOTAL_FRAMES = TOTAL;
@@ -59,16 +60,16 @@ const Footage: React.FC = () => {
 };
 
 /* ---------- key moments, synced to spoken words (vo_words.json) ---------- */
-const PG_LIST = word("v05", 1.1);                            // "ball pit, gelongsor ..."
-const POPCORN = Math.max(at(S.popcorn), word("v10", 1.0));    // "siap dengan popcorn"
-const ONE2ONE = word("v12", 4.2);
-const MIN45 = word("v12", 4.9);
-const FREE = word("v12", 6.6);
-const COUNT_FROM = word("v13", 1.6);                          // "1,000"
+const PG_LIST = wordAt("v05", "ball");                            // "ball pit, gelongsor ..."
+const POPCORN = Math.max(at(S.popcorn), wordAt("v10", "siap"));    // "siap dengan popcorn"
+const ONE2ONE = wordAt("v12", "One-to-one,");
+const MIN45 = wordAt("v12", "45");
+const FREE = wordAt("v12", "percuma!");
+const COUNT_FROM = wordAt("v13", "1,000");                          // "1,000"
 const COUNT_DUR = 30;
 const HOURS = VO.v16.from;
-const APP = word("v16", 2.85);
-const SHARE = word("v16", 5.0);
+const APP = wordAt("v16", "Download");
+const SHARE = wordAt("v16", "Save");
 
 /* ---------- sound effects ---------- */
 type Sfx = { at: number; name: string; vol: number };
@@ -77,7 +78,7 @@ const SFX: Sfx[] = [
   { at: HOOK_IMPACT - 1, name: "impact", vol: 0.85 },
   { at: VO.v02.from, name: "pop", vol: 0.3 },
   { at: VO.v03.from, name: "pop", vol: 0.45 },
-  { at: word("v04", 1.3), name: "sparkle", vol: 0.25 },
+  { at: wordAt("v04", "1,000"), name: "sparkle", vol: 0.25 },
   ...ZOOM_CUTS.filter((c) => c !== at(S.consult)).map((c) => ({ at: c - 7, name: "whoosh", vol: 0.45 })),
   { at: at(S.jumpSlow) + 22, name: "impact", vol: 0.3 },
   { at: VO.v05.from, name: "pop", vol: 0.35 },
@@ -181,7 +182,7 @@ const Points: React.FC = () => {
       <Line from={a} to={b} top={230} size={42} weight={700}>Keluarga yang pertama kali datang</Line>
       <Counter from={COUNT_FROM} to={b} dur={COUNT_DUR} />
       <Line from={COUNT_FROM + 8} to={b} top={560} size={56}>Welcome Points 🎁</Line>
-      <Line from={word("v13", 2.4)} to={b} top={650} size={38} weight={600}>selepas selesai konsultasi 45 minit</Line>
+      <Line from={wordAt("v13", "lepas")} to={b} top={650} size={38} weight={600}>selepas selesai konsultasi 45 minit</Line>
       <Burst at={COUNT_FROM + COUNT_DUR} x={110} y={520} emojis={["⭐", "✨", "🪙"]} count={9} spread={420} size={58} life={36} seed={3} />
       <Burst at={COUNT_FROM + COUNT_DUR} x={970} y={520} emojis={["⭐", "✨", "🪙"]} count={9} spread={420} size={58} life={36} seed={4} />
     </>
@@ -203,7 +204,7 @@ export const Reel: React.FC = () => (
     {/* ARRIVAL */}
     <Pill emoji="📍" text="MyToday" from={VO.v03.from} to={VO.v04.from} top={300} sub="Atria Shopping Gallery, PJ" />
     <Scrim from={VO.v04.from} to={VO.v04.to + 8} height={800} />
-    <Kinetic lines={["Tengok sampai habis, ada", "[1,000] [Welcome] [Points] 👀"]} from={VO.v04.from} to={VO.v04.to + 8} top={300} size={54} stagger={2} markAt={word("v04", 1.3)} />
+    <Kinetic lines={["Tengok sampai habis, ada", "[1,000] [Welcome] [Points] 👀"]} from={VO.v04.from} to={VO.v04.to + 8} top={300} size={54} stagger={2} markAt={wordAt("v04", "1,000")} />
 
     {/* DAY ITINERARY */}
     <Itinerary from={VO.v05.from} to={end(S.sip)} marks={[
@@ -247,6 +248,9 @@ export const Reel: React.FC = () => (
     <Window from={at(S.endBg)} to={TOTAL}>
       <EndCard from={at(S.endBg)} />
     </Window>
+
+    {/* CAPTIONS of the voiceover */}
+    <Captions />
 
     {/* VOICEOVER */}
     {Object.values(VO).map((v) => (

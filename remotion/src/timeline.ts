@@ -1,5 +1,6 @@
 import manifest from "./manifest.json";
 import voDur from "./vo_durations.json";
+import voWords from "./vo_words.json";
 
 export type Shot = { clip: string; src: string; frames: number; start: number; end: number };
 export const SHOTS = manifest as Shot[];
@@ -67,7 +68,13 @@ export const VO: Record<string, Vo> = {};
     prev = to;
   }
 }
-/** frame of a word inside a voiceover line (seconds from line start, from vo_words.json) */
+/** frame of a word inside a voiceover line (seconds from line start) */
 export const word = (id: string, s: number) => VO[id].from + sec(s);
+/** frame where `text` (as written in lines.tsv) is spoken in line `id` */
+export const wordAt = (id: string, text: string) => {
+  const w = (voWords as Record<string, { w: string; s: number }[]>)[id].find((x) => x.w === text);
+  if (!w) throw new Error(`word "${text}" not found in ${id}`);
+  return VO[id].from + sec(w.s);
+};
 /** true while any voiceover line is speaking (used to duck camera audio) */
 export const speaking = (f: number) => Object.values(VO).some((v) => f >= v.from - 3 && f < v.to + 3);
