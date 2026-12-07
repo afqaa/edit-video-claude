@@ -64,8 +64,8 @@ export const Kinetic: React.FC<{
               return (
                 <span key={k} style={{
                   display: "inline-block", margin: "0 0.14em", fontFamily: C.font, fontWeight: 800, fontSize: size,
-                  letterSpacing: -1, color: marked && mark > 0 ? C.ink : "#fff",
-                  textShadow: marked && mark > 0 ? "none" : shadow,
+                  letterSpacing: -1, color: marked && mark > 55 ? C.ink : "#fff",
+                  textShadow: marked && mark > 55 ? "none" : shadow,
                   opacity: s, transform: `translateY(${(1 - s) * 40}px) scale(${0.7 + 0.3 * s})`,
                   backgroundImage: marked ? `linear-gradient(90deg, ${C.sun} ${mark}%, transparent ${mark}%)` : undefined,
                   borderRadius: 14, padding: marked ? "0 10px" : 0,

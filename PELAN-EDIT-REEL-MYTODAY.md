@@ -184,3 +184,20 @@ Perubahan berbanding pelan asal (ikut maklum balas):
 - **Hook:** 3808 guna 9.0–10.6s (selepas 10.6s rakaman kabur)
 - **Terjun ball pit (3797):** slow-motion 0.5x di saat terjun
 - Shot 3836 dibuang untuk kekalkan durasi bawah 60 saat
+
+---
+
+## 11. Versi Remotion dengan suara AI (`output/MyToday_Reel_Remotion_Suara.mp4`)
+
+60 saat · 1080×1920 · 30fps · -16 LUFS · tanpa muzik (ditambah di CapCut).
+
+- **Hook baru:** "Bosan tak tahu nak bawa anak pergi mana? Ni hidden gem yang wajib korang explore!"
+- **Suara AI:** 16 ayat Bahasa Melayu (Microsoft Edge, suara Yasmin): **preview sahaja**. Tukar ke suara berlesen komersial (contohnya ElevenLabs) sebelum MyToday boost sebagai iklan. Skrip: `remotion/public/vo/lines.tsv`.
+- **Teks = suara:** setiap ayat di skrin muncul tepat bila disebut (diselaraskan guna timestamp setiap perkataan).
+- **Motion graphics:** teks kinetik perkataan demi perkataan, punch-zoom + kilat + gegaran semasa anak jatuh ke ball pit, checklist aktiviti di atas (🛝🧱🎨🍪🎬🥤), label pill beranimasi, letupan emoji (bola, popcorn, bintang), jam 45 minit, cop "PERCUMA", kaunter 0 → 1,000, end card beranimasi.
+- **Sound effect:** whoosh, impact, pop, tick, ding, sparkle, riser, shutter. Semuanya dijana sendiri (`render/make_sfx.py`), bebas hak cipta.
+- **Audio asal:** bunyi ketawa anak dikekalkan; diperlahankan automatik bila suara AI bercakap.
+- **Transkrip footage:** `transcript/TRANSKRIP.md`.
+
+Render semula: `cd remotion && npx remotion render MyTodayReel out/reel.mp4`
+(shot dipotong dahulu dengan `SHOTS_FILE=render/shots_vo.py SEGMENTS_ONLY=1 python3 render/build_reel.py ...` dan `render/link_clips.py`).

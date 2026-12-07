@@ -59,6 +59,10 @@ SHOTS = [
 ]
 FREEZE = ("3804", 10.9, 2.6)  # clip, time, seconds held under the end card
 
+# an alternative cut (e.g. the voiceover version) can replace SHOTS / FREEZE
+if os.environ.get("SHOTS_FILE"):
+    exec(open(os.environ["SHOTS_FILE"]).read())
+
 def run(cmd):
     r = subprocess.run(cmd, capture_output=True, text=True)
     if r.returncode:
@@ -76,6 +80,8 @@ def vchain(opts, dur):
     if opts.get("fix"):
         f.append(opts["fix"])
     f.append(BASE)
+    if opts.get("blur"):  # soft background under the end card
+        f.append("gblur=sigma=14")
     f.append("format=yuv420p,setsar=1")
     return ",".join(f)
 
@@ -100,14 +106,15 @@ for i, (clip, a, b, o) in enumerate(SHOTS):
     print(f"{i:02d} IMG_{clip} {a:5.1f}-{b:5.1f} -> {times[-1][1]:5.2f}-{times[-1][2]:5.2f}")
 
 # freeze frame for the end card (slightly blurred, silent)
-clip, ft, hold = FREEZE
-out = os.path.join(WORK, f"seg{len(segs):02d}.mp4")
-run(["ffmpeg", "-v", "error", "-y", "-ss", f"{ft}", "-i", os.path.join(FOOT, f"IMG_{clip}.MOV"),
-     "-f", "lavfi", "-t", f"{hold}", "-i", "anullsrc=r=48000:cl=stereo",
-     "-filter_complex", f"[0:v]trim=end_frame=1,scale=1080:1920,{BASE},gblur=sigma=6,loop=loop=-1:size=1,fps=30,trim=duration={hold},format=yuv420p,setsar=1[v]",
-     "-map", "[v]", "-map", "1:a", "-t", f"{hold}", "-c:v", "libx264", "-preset", "slow", "-crf", "15", "-r", "30",
-     "-c:a", "aac", "-b:a", "192k", out])
-segs.append(out); times.append(("freeze", t, t + hold)); t += hold
+clip, ft, hold = FREEZE if FREEZE else (None, 0, 0)
+if FREEZE:
+    out = os.path.join(WORK, f"seg{len(segs):02d}.mp4")
+    run(["ffmpeg", "-v", "error", "-y", "-ss", f"{ft}", "-i", os.path.join(FOOT, f"IMG_{clip}.MOV"),
+         "-f", "lavfi", "-t", f"{hold}", "-i", "anullsrc=r=48000:cl=stereo",
+         "-filter_complex", f"[0:v]trim=end_frame=1,scale=1080:1920,{BASE},gblur=sigma=6,loop=loop=-1:size=1,fps=30,trim=duration={hold},format=yuv420p,setsar=1[v]",
+         "-map", "[v]", "-map", "1:a", "-t", f"{hold}", "-c:v", "libx264", "-preset", "slow", "-crf", "15", "-r", "30",
+         "-c:a", "aac", "-b:a", "192k", out])
+    segs.append(out); times.append(("freeze", t, t + hold)); t += hold
 TOTAL = t
 print(f"TOTAL {TOTAL:.2f}s")
 
