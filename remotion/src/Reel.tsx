@@ -78,9 +78,12 @@ const MIN45 = wordAt("v12", "45");
 const FREE = wordAt("v12", "percuma!");
 const COUNT_FROM = wordAt("v13", "1,000");                          // "1,000"
 const COUNT_DUR = 30;
-const HOURS = VO.v16.from;
-const APP = wordAt("v16", "Download");
-const SHARE = wordAt("v16", "Save");
+/* end-card rows: synced to the AI voice, or on a fixed reading pace when there is no voice */
+const EB = at(S.endBg);
+const HOURS = NO_VO ? EB + 20 : VO.v16.from;
+const APP = NO_VO ? EB + 28 : wordAt("v16", "Download");
+const RSVP = NO_VO ? EB + 42 : APP + 24;
+const SHARE = NO_VO ? EB + 64 : Math.max(wordAt("v16", "Save"), RSVP + 12);
 
 /* ---------- sound effects ---------- */
 type Sfx = { at: number; name: string; vol: number };
@@ -117,6 +120,7 @@ const SFX: Sfx[] = [
   { at: VO.v15.from + 10, name: "tick", vol: 0.4 },
   { at: at(S.endBg), name: "shutter", vol: 0.5 },
   { at: at(S.endBg) + 12, name: "pop", vol: 0.35 },
+  { at: RSVP, name: "pop", vol: 0.4 },
   { at: SHARE, name: "sparkle", vol: 0.3 },
 ];
 
@@ -131,11 +135,12 @@ const EndCard: React.FC<{ from: number }> = ({ from }) => {
   };
   const r0 = rowAt(from + 12), r1 = rowAt(from + 16), r2 = rowAt(Math.max(HOURS, from + 20)), r3 = rowAt(Math.max(APP, from + 24)), r4 = rowAt(from + 24);
   const cta = useIn(SHARE, 12);
+  const rsvp = useIn(RSVP, 10, 0.5);
   const arrow = Math.sin((f - from) / 4) * 10;
   return (
     <AbsoluteFill>
       <AbsoluteFill style={{ background: `rgba(0,0,0,${dim})` }} />
-      <AbsoluteFill style={{ top: 400, alignItems: "center" }}>
+      <AbsoluteFill style={{ top: 330, alignItems: "center" }}>
         <div style={{
           width: 900, background: "rgba(255,248,238,.96)", borderRadius: 44, padding: "52px 56px", color: C.ink, textAlign: "center",
           fontFamily: C.font, boxShadow: "0 14px 44px rgba(0,0,0,.35)", opacity: card, transform: `translateY(${(1 - card) * 160}px) scale(${0.9 + 0.1 * card})`,
@@ -147,7 +152,15 @@ const EndCard: React.FC<{ from: number }> = ({ from }) => {
           <div style={{ fontSize: 44, fontWeight: 900, color: C.coral, marginTop: 26, ...r4 }}>@mytodayofficial · #MyToday</div>
         </div>
         <div style={{
-          marginTop: 46, display: "flex", alignItems: "center", gap: 22, fontFamily: C.font, fontWeight: 800, fontSize: 56, color: "#fff",
+          marginTop: 36, background: C.sun, color: C.ink, fontFamily: C.font, fontWeight: 900, fontSize: 44, lineHeight: 1.2,
+          textAlign: "center", padding: "20px 40px", borderRadius: 28, boxShadow: "0 12px 30px rgba(0,0,0,.35)", border: "5px solid #fff",
+          opacity: Math.min(1, rsvp * 1.5),
+          transform: `rotate(${-2 + (1 - rsvp) * -10}deg) scale(${(0.6 + 0.4 * rsvp) * (f > RSVP + 12 ? 1 + 0.03 * Math.sin((f - RSVP) / 5) : 1)})`,
+        }}>
+          📝 Jangan lupa register di<br /><span style={{ color: C.coral }}>RSVP link</span> sebelum datang!
+        </div>
+        <div style={{
+          marginTop: 36, display: "flex", alignItems: "center", gap: 22, fontFamily: C.font, fontWeight: 800, fontSize: 56, color: "#fff",
           textShadow: "0 3px 18px rgba(0,0,0,.6)", opacity: cta, transform: `scale(${0.8 + 0.2 * cta})`,
         }}>
           {["🔖", "📤"].map((e, k) => (

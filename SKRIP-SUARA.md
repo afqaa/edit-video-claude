@@ -30,12 +30,13 @@ Ayat dalam *[kurungan]* ialah pilihan: guna kalau sempat.
 | 0:43–0:48 | Potret + kiraan 1,000 | "Keluarga yang pertama kali datang dapat 1,000 Welcome Points, lepas siap konsultasi ni." |
 | 0:48–0:51 | Library, café, lounge | "Points tu boleh tebus untuk aktiviti dan fasiliti dekat MyToday." |
 | 0:51–0:53 | Anak menari | "Weekend sorted!" |
-| 0:53–1:00 | Kad penutup | "Buka setiap hari, 10 pagi. Download MyToday Family app. Save dan share tau!" |
+| 0:53–1:00 | Kad penutup | "Buka setiap hari, 10 pagi. Download MyToday Family app. Jangan lupa register dekat RSVP link sebelum datang! Save dan share tau!" |
 
 ## Wajib kekal tepat (tawaran)
 - 1,000 Welcome Points untuk **keluarga yang pertama kali datang**
 - Diberi **selepas selesai** konsultasi Family Financial Planning & Protection **1-to-1, 45 minit, percuma**
 - Boleh tebus untuk **aktiviti dan fasiliti**
+- Penutup (permintaan client): **"Jangan lupa register dekat RSVP link sebelum datang"**. Letak RSVP link di caption/bio.
 
 ## Tips rakaman
 - Rakam guna telefon, mikrofon sejengkal dari mulut, dalam bilik senyap. Dalam almari baju atau bawah selimut lagi bagus, kurang gema.
