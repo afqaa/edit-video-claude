@@ -15,16 +15,10 @@
    ],
    "music": -24,
    "section": "HOOK",
-   "caps": [
-    [
-     "hook",
-     0.05
-    ]
-   ],
    "sfx": [
     [
      "impact",
-     0.0
+     0.6
     ]
    ],
    "start": 0,
@@ -64,37 +58,24 @@
    "src": "B",
    "ss": 0.6,
    "dur": 4.0,
-   "zoom": [
-    1.0,
-    1.08,
-    120,
-    0.5
-   ],
    "whip": true,
    "music": -24,
-   "caps": [
-    [
-     "set",
-     0.25,
-     2.0
-    ],
-    [
-     "gimmari_call",
-     2.1
-    ]
-   ],
    "sfx": [
     [
      "whoosh",
      -0.15
     ],
     [
-     "pop",
+     "pop_soft",
      0.25
     ],
     [
-     "pop",
-     2.1
+     "pop_soft",
+     1.25
+    ],
+    [
+     "pop_soft",
+     2.25
     ]
    ],
    "start": 135,
@@ -143,16 +124,10 @@
    ],
    "music": -36,
    "section": "FIRST BITE",
-   "caps": [
-    [
-     "sedap",
-     1.0
-    ]
-   ],
    "sfx": [
     [
-     "pop",
-     1.0
+     "pop_soft",
+     0.9
     ]
    ],
    "start": 324,
@@ -186,16 +161,10 @@
    ],
    "freeze": [
     1.05,
-    0.8
+    1.5
    ],
    "music": -30,
    "section": "COMEDY",
-   "caps": [
-    [
-     "pedas",
-     1.05
-    ]
-   ],
    "sfx": [
     [
      "boom",
@@ -203,9 +172,9 @@
     ]
    ],
    "start": 555,
-   "frames": 96,
+   "frames": 117,
    "pre": 32,
-   "hold": 24,
+   "hold": 45,
    "post": 40
   },
   {
@@ -215,7 +184,7 @@
    "dur": 3.5,
    "audio": "rec",
    "music": -60,
-   "start": 651,
+   "start": 672,
    "frames": 105,
    "pre": 105,
    "hold": 0,
@@ -228,19 +197,13 @@
    "dur": 2.25,
    "audio": "rec",
    "music": -60,
-   "caps": [
-    [
-     "fokus",
-     0.15
-    ]
-   ],
    "sfx": [
     [
      "scratch",
      0.0
     ]
    ],
-   "start": 756,
+   "start": 777,
    "frames": 68,
    "pre": 68,
    "hold": 0,
@@ -253,7 +216,7 @@
    "dur": 2.25,
    "audio": "rec",
    "music": -60,
-   "start": 824,
+   "start": 845,
    "frames": 68,
    "pre": 68,
    "hold": 0,
@@ -263,18 +226,12 @@
    "id": "asmr1",
    "src": "D",
    "ss": 12.0,
-   "dur": 6.0,
+   "dur": 5.3,
    "music": -90,
    "section": "PURE ASMR",
-   "caps": [
-    [
-     "layan",
-     0.3
-    ]
-   ],
-   "start": 892,
-   "frames": 180,
-   "pre": 180,
+   "start": 913,
+   "frames": 159,
+   "pre": 159,
    "hold": 0,
    "post": 0
   },
@@ -283,19 +240,7 @@
    "src": "E",
    "ss": 0.6,
    "dur": 3.2,
-   "zoom": [
-    1.0,
-    1.06,
-    96,
-    0.35
-   ],
    "music": -90,
-   "caps": [
-    [
-     "gimmari",
-     0.4
-    ]
-   ],
    "sfx": [
     [
      "pop_soft",
@@ -356,17 +301,17 @@
    "id": "int3",
    "src": "D",
    "ss": 33.4,
-   "dur": 2.0,
+   "dur": 1.4,
    "zoom": [
     1.0,
     1.08,
-    60,
+    42,
     0.4
    ],
    "music": -34,
    "start": 1282,
-   "frames": 60,
-   "pre": 60,
+   "frames": 42,
+   "pre": 42,
    "hold": 0,
    "post": 0
   },
@@ -382,19 +327,13 @@
     0.35
    ],
    "music": -34,
-   "caps": [
-    [
-     "diet",
-     0.2
-    ]
-   ],
    "sfx": [
     [
-     "pop",
+     "pop_soft",
      0.2
     ]
    ],
-   "start": 1342,
+   "start": 1324,
    "frames": 78,
    "pre": 78,
    "hold": 0,
@@ -419,7 +358,7 @@
      0.25
     ]
    ],
-   "start": 1420,
+   "start": 1402,
    "frames": 60,
    "pre": 60,
    "hold": 0,
@@ -431,23 +370,13 @@
    "dur": 3.2,
    "whip": true,
    "music": -24,
-   "caps": [
-    [
-     "card",
-     0.15
-    ]
-   ],
    "sfx": [
     [
      "whoosh",
      -0.15
-    ],
-    [
-     "pop",
-     0.2
     ]
    ],
-   "start": 1480,
+   "start": 1462,
    "frames": 96,
    "pre": 96,
    "hold": 0,
@@ -461,7 +390,7 @@
    "audio": "rec_quiet",
    "fadeOut": 0.35,
    "music": -26,
-   "start": 1576,
+   "start": 1558,
    "frames": 120,
    "pre": 120,
    "hold": 0,
@@ -480,26 +409,20 @@
    ],
    "freeze": [
     2.1,
-    1.4
+    2.0
    ],
-   "fadeOut": 0.4,
+   "fadeOut": 0.5,
    "music": -60,
-   "caps": [
-    [
-     "lapar",
-     2.1
-    ]
-   ],
    "sfx": [
     [
      "bell",
      2.35
     ]
    ],
-   "start": 1696,
-   "frames": 105,
+   "start": 1678,
+   "frames": 123,
    "pre": 63,
-   "hold": 42,
+   "hold": 60,
    "post": 0
   }
  ]

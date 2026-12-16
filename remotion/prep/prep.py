@@ -26,33 +26,33 @@ SRC = {
 # whip = whip-pan entrance; audio = nat | rec | rec_quiet | mute; music = bed level in dB
 SEGS = [
  dict(id="hook", src="D", ss=1.0, dur=3.0, zoom=[1.35, 1.05, 10, .40], music=-24, section="HOOK",
-      caps=[["hook", 0.05]], sfx=[["impact", 0.0]]),
+      sfx=[["impact", 0.6]]),
  dict(id="present", src="A", ss=2.0, dur=1.5, zoom=[1.0, 1.08, 45, .55], whip=True, music=-24, section="FOOD REVEAL",
       sfx=[["whoosh", -0.15]]),
- dict(id="stir", src="B", ss=0.6, dur=4.0, zoom=[1.0, 1.08, 120, .5], whip=True, music=-24,
-      caps=[["set", 0.25, 2.0], ["gimmari_call", 2.1]], sfx=[["whoosh", -0.15], ["pop", 0.25], ["pop", 2.1]]),
+ dict(id="stir", src="B", ss=0.6, dur=4.0, whip=True, music=-24,
+      sfx=[["whoosh", -0.15], ["pop_soft", 0.25], ["pop_soft", 1.25], ["pop_soft", 2.25]]),
  dict(id="lift_slow", src="F", ss=4.0, dur=1.6, speed=0.7, zoom=[1.10, 1.18, 69, .35], whip=True, audio="mute", music=-22,
       sfx=[["whoosh", -0.15]]),
  dict(id="firstbite", src="C", ss=3.0, dur=3.2, zoom=[1.0, 1.12, 20, .35], music=-36, section="FIRST BITE",
-      caps=[["sedap", 1.0]], sfx=[["pop", 1.0]]),
+      sfx=[["pop_soft", 0.9]]),
  dict(id="slurp1", src="F", ss=6.0, dur=4.5, music=-40),
- dict(id="pedas", src="C", ss=15.6, dur=2.4, zoom=[1.0, 1.22, 4, .33], freeze=[1.05, 0.8], music=-30, section="COMEDY",
-      caps=[["pedas", 1.05]], sfx=[["boom", 1.05]]),
+ dict(id="pedas", src="C", ss=15.6, dur=2.4, zoom=[1.0, 1.22, 4, .33], freeze=[1.05, 1.5], music=-30, section="COMEDY",
+      sfx=[["boom", 1.05]]),
  dict(id="emoji", src="R", ss=1.1, dur=3.5, audio="rec", music=-60),
- dict(id="lips", src="R", ss=12.75, dur=2.25, audio="rec", music=-60, caps=[["fokus", 0.15]], sfx=[["scratch", 0.0]]),
+ dict(id="lips", src="R", ss=12.75, dur=2.25, audio="rec", music=-60, sfx=[["scratch", 0.0]]),
  dict(id="redface", src="R", ss=18.5, dur=2.25, audio="rec", music=-60),
- dict(id="asmr1", src="D", ss=12.0, dur=6.0, music=-90, section="PURE ASMR", caps=[["layan", 0.3]]),
- dict(id="gim1", src="E", ss=0.6, dur=3.2, zoom=[1.0, 1.06, 96, .35], music=-90, caps=[["gimmari", 0.4]], sfx=[["pop_soft", 0.4]]),
+ dict(id="asmr1", src="D", ss=12.0, dur=5.3, music=-90, section="PURE ASMR"),
+ dict(id="gim1", src="E", ss=0.6, dur=3.2, music=-90, sfx=[["pop_soft", 0.4]]),
  dict(id="int1", src="C", ss=32.6, dur=1.6, zoom=[1.0, 1.08, 48, .4], whip=True, music=-34, section="MUKBANG INTENSITY",
       sfx=[["whoosh", -0.15]]),
  dict(id="int2", src="F", ss=16.0, dur=2.2, zoom=[1.08, 1.0, 66, .35], music=-34),
- dict(id="int3", src="D", ss=33.4, dur=2.0, zoom=[1.0, 1.08, 60, .4], music=-34),
- dict(id="int5", src="C", ss=12.0, dur=2.6, zoom=[1.0, 1.06, 78, .35], music=-34, caps=[["diet", 0.2]], sfx=[["pop", 0.2]]),
+ dict(id="int3", src="D", ss=33.4, dur=1.4, zoom=[1.0, 1.08, 42, .4], music=-34),
+ dict(id="int5", src="C", ss=12.0, dur=2.6, zoom=[1.0, 1.06, 78, .35], music=-34, sfx=[["pop_soft", 0.2]]),
  dict(id="puff", src="F", ss=18.6, dur=2.0, zoom=[1.0, 1.25, 6, .30], music=-30, section="COMEDIC ENDING", sfx=[["boing", 0.25]]),
- dict(id="card", src="P", dur=3.2, whip=True, music=-24, caps=[["card", 0.15]], sfx=[["whoosh", -0.15], ["pop", 0.2]]),
+ dict(id="card", src="P", dur=3.2, whip=True, music=-24, sfx=[["whoosh", -0.15]]),
  dict(id="grab", src="R", ss=25.0, dur=4.0, audio="rec_quiet", fadeOut=0.35, music=-26),
- dict(id="final", src="F", ss=28.0, dur=2.1, zoom=[1.0, 1.15, 12, .30], freeze=[2.1, 1.4], fadeOut=0.4, music=-60,
-      caps=[["lapar", 2.1]], sfx=[["bell", 2.35]]),
+ dict(id="final", src="F", ss=28.0, dur=2.1, zoom=[1.0, 1.15, 12, .30], freeze=[2.1, 2.0], fadeOut=0.5, music=-60,
+      sfx=[["bell", 2.35]]),
 ]
 
 GRADE = ("eq=contrast=1.06:saturation=1.07:brightness=0.008:gamma=0.99,"
@@ -118,6 +118,15 @@ def main():
             if name not in cache: cache[name] = A.SFX[name]()
             x = cache[name]; i0 = max(0, int((s["start"] / FPS + off) * SR))
             seg = np.stack([x, x], 1)[: n - i0]; bed[i0:i0 + len(seg)] += seg
+    # per-frame loudness of the natural eating audio, for ASMR visual sync
+    fr = SR // FPS
+    rms = np.sqrt(np.mean(nat[: (n // fr) * fr, 0].reshape(-1, fr) ** 2, axis=1))
+    env = rms / (np.percentile(rms, 98) + 1e-9)
+    env = np.clip(env, 0, 1)
+    onsets = [int(i) for i in range(2, len(env) - 1)
+              if env[i] > 0.45 and env[i] > 1.6 * np.mean(env[max(0, i - 8):i]) and env[i] >= env[i - 1] and env[i] >= env[i + 1]]
+    json.dump(dict(env=[round(float(v), 3) for v in env], onsets=onsets),
+              open(os.path.join(ROOT, "src", "audio_env.json"), "w"))
     mus = A.music_bed(n / SR + 1)[:n]
     g_db = np.full(n, -90.0)
     for s in tl:
