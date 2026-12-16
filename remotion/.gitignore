@@ -1,0 +1,6 @@
+node_modules/
+out/
+public/src/
+public/audio.wav
+public/photo.jpg
+prep/__pycache__/

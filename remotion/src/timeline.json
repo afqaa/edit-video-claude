@@ -1,0 +1,506 @@
+{
+ "fps": 30,
+ "total": 1801,
+ "segs": [
+  {
+   "id": "hook",
+   "src": "D",
+   "ss": 1.0,
+   "dur": 3.0,
+   "zoom": [
+    1.35,
+    1.05,
+    10,
+    0.4
+   ],
+   "music": -24,
+   "section": "HOOK",
+   "caps": [
+    [
+     "hook",
+     0.05
+    ]
+   ],
+   "sfx": [
+    [
+     "impact",
+     0.0
+    ]
+   ],
+   "start": 0,
+   "frames": 90,
+   "pre": 90,
+   "hold": 0,
+   "post": 0
+  },
+  {
+   "id": "present",
+   "src": "A",
+   "ss": 2.0,
+   "dur": 1.5,
+   "zoom": [
+    1.0,
+    1.08,
+    45,
+    0.55
+   ],
+   "whip": true,
+   "music": -24,
+   "section": "FOOD REVEAL",
+   "sfx": [
+    [
+     "whoosh",
+     -0.15
+    ]
+   ],
+   "start": 90,
+   "frames": 45,
+   "pre": 45,
+   "hold": 0,
+   "post": 0
+  },
+  {
+   "id": "stir",
+   "src": "B",
+   "ss": 0.6,
+   "dur": 4.0,
+   "zoom": [
+    1.0,
+    1.08,
+    120,
+    0.5
+   ],
+   "whip": true,
+   "music": -24,
+   "caps": [
+    [
+     "set",
+     0.25,
+     2.0
+    ],
+    [
+     "gimmari_call",
+     2.1
+    ]
+   ],
+   "sfx": [
+    [
+     "whoosh",
+     -0.15
+    ],
+    [
+     "pop",
+     0.25
+    ],
+    [
+     "pop",
+     2.1
+    ]
+   ],
+   "start": 135,
+   "frames": 120,
+   "pre": 120,
+   "hold": 0,
+   "post": 0
+  },
+  {
+   "id": "lift_slow",
+   "src": "F",
+   "ss": 4.0,
+   "dur": 1.6,
+   "speed": 0.7,
+   "zoom": [
+    1.1,
+    1.18,
+    69,
+    0.35
+   ],
+   "whip": true,
+   "audio": "mute",
+   "music": -22,
+   "sfx": [
+    [
+     "whoosh",
+     -0.15
+    ]
+   ],
+   "start": 255,
+   "frames": 69,
+   "pre": 69,
+   "hold": 0,
+   "post": 0
+  },
+  {
+   "id": "firstbite",
+   "src": "C",
+   "ss": 3.0,
+   "dur": 3.2,
+   "zoom": [
+    1.0,
+    1.12,
+    20,
+    0.35
+   ],
+   "music": -36,
+   "section": "FIRST BITE",
+   "caps": [
+    [
+     "sedap",
+     1.0
+    ]
+   ],
+   "sfx": [
+    [
+     "pop",
+     1.0
+    ]
+   ],
+   "start": 324,
+   "frames": 96,
+   "pre": 96,
+   "hold": 0,
+   "post": 0
+  },
+  {
+   "id": "slurp1",
+   "src": "F",
+   "ss": 6.0,
+   "dur": 4.5,
+   "music": -40,
+   "start": 420,
+   "frames": 135,
+   "pre": 135,
+   "hold": 0,
+   "post": 0
+  },
+  {
+   "id": "pedas",
+   "src": "C",
+   "ss": 15.6,
+   "dur": 2.4,
+   "zoom": [
+    1.0,
+    1.22,
+    4,
+    0.33
+   ],
+   "freeze": [
+    1.05,
+    0.8
+   ],
+   "music": -30,
+   "section": "COMEDY",
+   "caps": [
+    [
+     "pedas",
+     1.05
+    ]
+   ],
+   "sfx": [
+    [
+     "boom",
+     1.05
+    ]
+   ],
+   "start": 555,
+   "frames": 96,
+   "pre": 32,
+   "hold": 24,
+   "post": 40
+  },
+  {
+   "id": "emoji",
+   "src": "R",
+   "ss": 1.1,
+   "dur": 3.5,
+   "audio": "rec",
+   "music": -60,
+   "start": 651,
+   "frames": 105,
+   "pre": 105,
+   "hold": 0,
+   "post": 0
+  },
+  {
+   "id": "lips",
+   "src": "R",
+   "ss": 12.75,
+   "dur": 2.25,
+   "audio": "rec",
+   "music": -60,
+   "caps": [
+    [
+     "fokus",
+     0.15
+    ]
+   ],
+   "sfx": [
+    [
+     "scratch",
+     0.0
+    ]
+   ],
+   "start": 756,
+   "frames": 68,
+   "pre": 68,
+   "hold": 0,
+   "post": 0
+  },
+  {
+   "id": "redface",
+   "src": "R",
+   "ss": 18.5,
+   "dur": 2.25,
+   "audio": "rec",
+   "music": -60,
+   "start": 824,
+   "frames": 68,
+   "pre": 68,
+   "hold": 0,
+   "post": 0
+  },
+  {
+   "id": "asmr1",
+   "src": "D",
+   "ss": 12.0,
+   "dur": 6.0,
+   "music": -90,
+   "section": "PURE ASMR",
+   "caps": [
+    [
+     "layan",
+     0.3
+    ]
+   ],
+   "start": 892,
+   "frames": 180,
+   "pre": 180,
+   "hold": 0,
+   "post": 0
+  },
+  {
+   "id": "gim1",
+   "src": "E",
+   "ss": 0.6,
+   "dur": 3.2,
+   "zoom": [
+    1.0,
+    1.06,
+    96,
+    0.35
+   ],
+   "music": -90,
+   "caps": [
+    [
+     "gimmari",
+     0.4
+    ]
+   ],
+   "sfx": [
+    [
+     "pop_soft",
+     0.4
+    ]
+   ],
+   "start": 1072,
+   "frames": 96,
+   "pre": 96,
+   "hold": 0,
+   "post": 0
+  },
+  {
+   "id": "int1",
+   "src": "C",
+   "ss": 32.6,
+   "dur": 1.6,
+   "zoom": [
+    1.0,
+    1.08,
+    48,
+    0.4
+   ],
+   "whip": true,
+   "music": -34,
+   "section": "MUKBANG INTENSITY",
+   "sfx": [
+    [
+     "whoosh",
+     -0.15
+    ]
+   ],
+   "start": 1168,
+   "frames": 48,
+   "pre": 48,
+   "hold": 0,
+   "post": 0
+  },
+  {
+   "id": "int2",
+   "src": "F",
+   "ss": 16.0,
+   "dur": 2.2,
+   "zoom": [
+    1.08,
+    1.0,
+    66,
+    0.35
+   ],
+   "music": -34,
+   "start": 1216,
+   "frames": 66,
+   "pre": 66,
+   "hold": 0,
+   "post": 0
+  },
+  {
+   "id": "int3",
+   "src": "D",
+   "ss": 33.4,
+   "dur": 2.0,
+   "zoom": [
+    1.0,
+    1.08,
+    60,
+    0.4
+   ],
+   "music": -34,
+   "start": 1282,
+   "frames": 60,
+   "pre": 60,
+   "hold": 0,
+   "post": 0
+  },
+  {
+   "id": "int5",
+   "src": "C",
+   "ss": 12.0,
+   "dur": 2.6,
+   "zoom": [
+    1.0,
+    1.06,
+    78,
+    0.35
+   ],
+   "music": -34,
+   "caps": [
+    [
+     "diet",
+     0.2
+    ]
+   ],
+   "sfx": [
+    [
+     "pop",
+     0.2
+    ]
+   ],
+   "start": 1342,
+   "frames": 78,
+   "pre": 78,
+   "hold": 0,
+   "post": 0
+  },
+  {
+   "id": "puff",
+   "src": "F",
+   "ss": 18.6,
+   "dur": 2.0,
+   "zoom": [
+    1.0,
+    1.25,
+    6,
+    0.3
+   ],
+   "music": -30,
+   "section": "COMEDIC ENDING",
+   "sfx": [
+    [
+     "boing",
+     0.25
+    ]
+   ],
+   "start": 1420,
+   "frames": 60,
+   "pre": 60,
+   "hold": 0,
+   "post": 0
+  },
+  {
+   "id": "card",
+   "src": "P",
+   "dur": 3.2,
+   "whip": true,
+   "music": -24,
+   "caps": [
+    [
+     "card",
+     0.15
+    ]
+   ],
+   "sfx": [
+    [
+     "whoosh",
+     -0.15
+    ],
+    [
+     "pop",
+     0.2
+    ]
+   ],
+   "start": 1480,
+   "frames": 96,
+   "pre": 96,
+   "hold": 0,
+   "post": 0
+  },
+  {
+   "id": "grab",
+   "src": "R",
+   "ss": 25.0,
+   "dur": 4.0,
+   "audio": "rec_quiet",
+   "fadeOut": 0.35,
+   "music": -26,
+   "start": 1576,
+   "frames": 120,
+   "pre": 120,
+   "hold": 0,
+   "post": 0
+  },
+  {
+   "id": "final",
+   "src": "F",
+   "ss": 28.0,
+   "dur": 2.1,
+   "zoom": [
+    1.0,
+    1.15,
+    12,
+    0.3
+   ],
+   "freeze": [
+    2.1,
+    1.4
+   ],
+   "fadeOut": 0.4,
+   "music": -60,
+   "caps": [
+    [
+     "lapar",
+     2.1
+    ]
+   ],
+   "sfx": [
+    [
+     "bell",
+     2.35
+    ]
+   ],
+   "start": 1696,
+   "frames": 105,
+   "pre": 63,
+   "hold": 42,
+   "post": 0
+  }
+ ]
+}
