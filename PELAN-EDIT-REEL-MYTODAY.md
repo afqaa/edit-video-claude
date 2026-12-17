@@ -211,14 +211,15 @@ Dibina dengan `render/stories.py` (senarai shot), `render/build_stories.py` (pot
 
 **Versi 2 (atas permintaan):** hanya klip yang belum digunakan dalam Reel atau render Story pertama.
 Pengecualian: baking hanya dirakam dalam 3842/3843, jadi kedua-duanya digunakan semula pada saat yang berbeza.
+Setiap saat footage unik: tiada pertindihan dengan render lama atau antara Story (disemak dengan skrip).
 
 | Story | Durasi | Shot |
 |---|---|---|
-| 01 Intro | 6.2s | 3778 wide playhouse → 3783 ball pit → 3776 trampoline → 3801 baling bola → montage 3793/3819/3830 → 3761 kaunter MyToday |
-| 02 Playground | 7.6s | 3781 wide trampoline → 3801 terjun ke ball pit (slow-mo) → 3810 → 3799 selfie ibu → 3809 ibu lompat → 3805 anak merangkak senyum |
+| 01 Intro | 6.2s | 3778 wide playhouse → 3783 ball pit → 3776 trampoline → 3799 (4.2–5.2s) ball pit → montage 3793/3819/3830 → 3761 kaunter MyToday |
+| 02 Playground | 7.6s | 3781 wide trampoline → 3801 terjun ke ball pit (slow-mo) → 3810 → 3799 selfie ibu → 3809 ibu lompat → 3805 (9.5–11.5s) bermain di trampoline |
 | 03 Activities | 8.0s | LEGO 3788/3789 → Art 3815/3819 → Baking 3842 (2.0–3.4s)/3843 (3.6–4.8s) → Library 3795 → Café Lounge 3812 |
 | 04 Experience | 7.7s | 3766 jadual wayang → 3768 kerusi panggung → 3830 menonton → 3839 snek & minuman → 3836 (slow-mo) → 3838 → 3796 buku |
-| 05 CTA | 9.1s | 3761 kaunter → 3781 → 3810 → 3824 lounge → 3822 koridor → 3805 anak merangkak ke kamera |
+| 05 CTA | 9.3s | 3812 (0–1.4s) café lounge → 3781 → 3810 → 3824 lounge → 3822 koridor → 3805 anak merangkak ke kamera |
 
 - **Safe zone (IG + TikTok):** teks dalam kotak x 60–960, y 250–1440.
 - **Story 5:** kawasan y 1120–1420 (tengah bawah) dibiarkan kosong untuk Link Sticker "FIND OUT MORE" (tambah sendiri di Instagram; link: https://tally.so/r/la6evW?source=blogger).

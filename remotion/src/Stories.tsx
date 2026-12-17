@@ -185,7 +185,7 @@ const D: Record<number, Def> = {
   2: { shots: m2 as Shot[], trans: ["fade", "cut", "fade", "fade", "fade", "fade"] },
   3: { shots: m3 as Shot[], trans: ["cut", "fade", "cut", "fade", "cut", "fade", "fade"] },
   4: { shots: m4 as Shot[], trans: ["fade", "fade", "fade", "fade", "fade", "fade"] },
-  5: { shots: m5 as Shot[], trans: ["fade", "fade", "fade", "fade", "fade"], push: [0] },
+  5: { shots: m5 as Shot[], trans: ["fade", "fade", "fade", "fade", "fade"] },
 };
 export const storyFrames = (n: number) => layout(D[n].shots, D[n].trans).total;
 const starts = (n: number) => layout(D[n].shots, D[n].trans).starts;
