@@ -201,3 +201,24 @@ Perubahan berbanding pelan asal (ikut maklum balas):
 
 Render semula: `cd remotion && npx remotion render MyTodayReel out/reel.mp4`
 (shot dipotong dahulu dengan `SHOTS_FILE=render/shots_vo.py SEGMENTS_ONLY=1 python3 render/build_reel.py ...` dan `render/link_clips.py`).
+
+---
+
+## 12. 5 Instagram Stories (`output/stories/`)
+
+1080×1920 · 30fps · H.264 · tanpa suara/narasi · muzik bebas royalti (dijana sendiri, `render/make_music.py`) · -14 LUFS.
+Dibina dengan `render/stories.py` (senarai shot), `render/build_stories.py` (potong + gred) dan `remotion/src/Stories.tsx`.
+
+| Story | Durasi | Shot |
+|---|---|---|
+| 01 Intro | 7.0s | 3777 wide → 3808 → 3804 → 3807 → montage 3787/3821/3828 → 3760 papan tanda |
+| 02 Playground | 6.6s | 3777 → 3797 terjun (slow-mo) → 3798 → 3782 → 3779 → 3807 |
+| 03 Activities | 7.8s | LEGO 3786/3787 → Art 3818/3820 (tangan cikgu sahaja)/3821 → Baking 3842/3843 → Library 3774 |
+| 04 Experience | 7.8s | Theatre 3767/3827/3828 (slow-mo)/3829 → 3837 → 3800 → 3841 (slow-mo) |
+| 05 CTA | 9.6s | 3760 → 3777 → 3798 → 3787 → 3807 → 3841 |
+
+- **Safe zone (IG + TikTok):** teks dalam kotak x 60–960, y 250–1440.
+- **Story 5:** kawasan y 1120–1420 (tengah bawah) dibiarkan kosong untuk Link Sticker "FIND OUT MORE" (tambah sendiri di Instagram; link: https://tally.so/r/la6evW?source=blogger).
+- **Story 4:** brief minta "toddler participating in baking", tetapi tiada footage itu (anak 2 tahun), jadi tidak dimasukkan.
+- **Fon:** Playfair Display (SIL Open Font License, `remotion/public/fonts/OFL.txt`) + Inter.
+- Versi tanpa muzik: `output/stories/tanpa_muzik/`. Preview gabungan: `output/stories/MyToday_Stories_Preview_Semua.mp4`.
