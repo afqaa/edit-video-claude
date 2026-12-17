@@ -182,8 +182,8 @@ const transSfx = (shots: Shot[], trans: Tr[], vol = 0.12) => {
 type Def = { shots: Shot[]; trans: Tr[]; push?: number[] };
 const D: Record<number, Def> = {
   1: { shots: m1 as Shot[], trans: ["fade", "cut", "cut", "cut", "cut", "cut", "fade"], push: [7] },
-  2: { shots: m2 as Shot[], trans: ["fade", "cut", "cut", "fade", "fade", "fade", "fade"] },
-  3: { shots: m3 as Shot[], trans: ["cut", "fade", "cut", "cut", "fade", "cut", "fade"], push: [4] },
+  2: { shots: m2 as Shot[], trans: ["fade", "cut", "fade", "fade", "fade", "fade"] },
+  3: { shots: m3 as Shot[], trans: ["cut", "fade", "cut", "fade", "cut", "fade", "fade"] },
   4: { shots: m4 as Shot[], trans: ["fade", "fade", "fade", "fade", "fade", "fade"] },
   5: { shots: m5 as Shot[], trans: ["fade", "fade", "fade", "fade", "fade"], push: [0] },
 };
@@ -239,9 +239,10 @@ export const Story3: React.FC = () => {
       <Scrim side="top" strength={0.35} height={560} />
       <Kicker end={T} />
       <Label text="LEGO Room" from={s[0] + 4} to={s[2]} />
-      <Label text="Arts & Crafts" from={s[2] + 2} to={s[5]} />
-      <Label text="Baking Studio" from={s[5] + 2} to={s[7]} />
-      <Label text="Library" from={s[7] + 2} to={T - 4} />
+      <Label text="Arts & Crafts" from={s[2] + 2} to={s[4]} />
+      <Label text="Baking Studio" from={s[4] + 2} to={s[6]} />
+      <Label text="Library" from={s[6] + 2} to={s[7]} />
+      <Label text="Café Lounge" from={s[7] + 2} to={T - 4} />
       <Block anchor="bottom" offset={20} end={T}>
         <Headline text="More than just|*playtime!*" at={10} size={80} />
         <Sub at={32}>LEGO, arts & crafts<br />and baking activities. 🎨🧁</Sub>
@@ -249,7 +250,7 @@ export const Story3: React.FC = () => {
       </Block>
       <Music track="upbeat" total={T} />
       {transSfx(D[3].shots, D[3].trans)}
-      {[s[0] + 4, s[2] + 2, s[5] + 2, s[7] + 2].map((a, i) => <Sfx key={i} at={a} name="pop" vol={0.12} />)}
+      {[s[0] + 4, s[2] + 2, s[4] + 2, s[6] + 2, s[7] + 2].map((a, i) => <Sfx key={i} at={a} name="pop" vol={0.12} />)}
     </AbsoluteFill>
   );
 };
