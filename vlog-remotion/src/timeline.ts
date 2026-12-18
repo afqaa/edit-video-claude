@@ -1,6 +1,49 @@
-// Semua masa dalam saat, ikut video asal (123.8 s).
+// Semua masa grafik/SFX dalam saat ikut VIDEO ASAL (123.8 s).
+// SEGMENTS menentukan bahagian video asal yang dikekalkan (dipotong ke 1:20).
 export const FPS = 30;
-export const DURATION_S = 123.8;
+
+export const SEGMENTS: [number, number][] = [
+  [0.0, 5.0],     // makeup
+  [9.0, 16.0],    // tudung + ON POINT + perfume
+  [21.0, 26.6],   // outfit check + Noah
+  [27.0, 31.0],   // MALL DAY OUT
+  [34.0, 40.0],   // belon sabun + SEJAM
+  [44.3, 52.4],   // lunch Hometown Hainan Coffee + price tag
+  [56.6, 59.8],   // nasib baik sedap
+  [61.1, 64.3],   // susu Noah
+  [67.0, 69.5],   // dessert
+  [71.8, 75.1],   // food hunting... TAK MENGECEWAKAN
+  [75.2, 78.5],   // Luna Luna
+  [83.0, 90.0],   // kid's burger + pasta gochujang
+  [95.7, 106.2],  // cheese fries + chocolate ais + Watson
+  [108.3, 111.9], // BUY 1 FREE 1
+  [112.0, 114.9], // grocery next time
+  [118.9, 123.7], // TOTAL DAMAGE
+];
+
+const OUT_STARTS = SEGMENTS.reduce<number[]>((acc, [a, b], i) => [...acc, i === 0 ? 0 : acc[i - 1] + (SEGMENTS[i - 1][1] - SEGMENTS[i - 1][0])], []);
+export const DURATION_S = SEGMENTS.reduce((s, [a, b]) => s + (b - a), 0);
+export const SEG_OUT = SEGMENTS.map(([a, b], i) => ({src: a, srcEnd: b, out: OUT_STARTS[i], len: b - a}));
+
+/** Masa asal -> masa output. mode 'start': kalau dalam bahagian dipotong, lompat ke segmen seterusnya;
+ *  'end': undur ke hujung segmen sebelumnya; 'point': null kalau dipotong. */
+export const toOut = (t: number, mode: 'start' | 'end' | 'point'): number | null => {
+  for (let i = 0; i < SEG_OUT.length; i++) {
+    const s = SEG_OUT[i];
+    if (t >= s.src - 1e-6 && t <= s.srcEnd + 1e-6) return s.out + (t - s.src);
+    if (t < s.src) {
+      if (mode === 'point') return null;
+      if (mode === 'start') return s.out;
+      return i === 0 ? 0 : SEG_OUT[i - 1].out + SEG_OUT[i - 1].len;
+    }
+  }
+  return mode === 'point' ? null : DURATION_S;
+};
+/** Masa output -> masa asal. */
+export const toSrc = (o: number): number => {
+  for (let i = SEG_OUT.length - 1; i >= 0; i--) if (o >= SEG_OUT[i].out) return SEG_OUT[i].src + (o - SEG_OUT[i].out);
+  return 0;
+};
 
 // Safe zone gabungan TikTok + Instagram Reels pada kanvas 1080x1920.
 // Atas: tab "Following | For You" & header Reels. Bawah: caption, nama, muzik.

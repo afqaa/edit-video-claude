@@ -8,12 +8,12 @@ cd vlog-remotion
 npm install
 cp /path/ke/video.mp4 public/media/source.mp4   # video asal tidak disimpan dalam git
 npm run studio    # pratonton & edit
-npm run render    # hasil: out/vlog-final.mp4 (1080x1920, 30fps)
+npm run render    # hasil: out/vlog-final.mp4 (1080x1920, 30fps, 1:20)
 ```
 Komposisi `VlogSafeZone` sama seperti `Vlog` tetapi tunjuk kawasan tak selamat (merah) untuk semakan.
 
 ## Fail
-- `src/timeline.ts`: masa setiap grafik, teks caption, SFX dan ukuran safe zone. Ubah teks/masa di sini sahaja.
+- `src/timeline.ts`: `SEGMENTS` (bahagian video asal yang dikekalkan, jumlah 1:20), SFX, wipe, beat dan safe zone. Masa grafik ditulis ikut video asal dan dipetakan automatik ke video yang dipotong.
 - `src/Vlog.tsx`: komponen grafik (hook, label bab, caption, pin lokasi, callout, rating, sticker, end card, progress bar).
 - `public/sfx`, `public/music`: bunyi & muzik dari `ai-vlog-editor` (dijana khas, bebas royalti).
 - `scripts/stills.mjs`: render still dengan garis safe zone untuk semakan, contoh `node scripts/stills.mjs /tmp 12 50.5`.

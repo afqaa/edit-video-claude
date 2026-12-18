@@ -1,6 +1,6 @@
 import React from 'react';
 import {AbsoluteFill, Audio, Easing, interpolate, OffthreadVideo, random, Sequence, spring, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
-import {BEAT, FPS, MUSIC, SAFE, SAFE_BOX, SFX, TRACK, WIPES} from './timeline';
+import {BEAT, FPS, MUSIC, SAFE, SAFE_BOX, SEG_OUT, SFX, toOut, toSrc, TRACK, WIPES} from './timeline';
 
 const clamp = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
 const EMOJI = '"Noto Color Emoji"';
@@ -27,11 +27,14 @@ const useIn = (delay = 0, damping = 12, stiffness = 200) => {
 };
 const useOut = (frames: number, len = 8) => interpolate(useCurrentFrame(), [frames - len, frames], [1, 0], clamp);
 
-/** Letak children pada masa `t` (saat) selama `d` saat. Children dapat `frames`. */
+/** Letak children pada masa asal `t` (saat) selama `d` saat, dipetakan ke video yang dipotong. Children dapat `frames`. */
 const At: React.FC<{t: number; d: number; children: (frames: number) => React.ReactNode}> = ({t, d, children}) => {
-  const frames = Math.round(d * FPS);
+  const s = Math.round((toOut(t, 'start') as number) * FPS);
+  const e = Math.round((toOut(t + d, 'end') as number) * FPS);
+  const frames = e - s;
+  if (frames < 6) return null;
   return (
-    <Sequence from={Math.round(t * FPS)} durationInFrames={frames} layout="none">
+    <Sequence from={s} durationInFrames={frames} layout="none">
       {children(frames)}
     </Sequence>
   );
@@ -494,7 +497,7 @@ const GLITCH = {t: 100.35, d: 0.9};
 const FACE = {t: 100.35, d: 2.75, origin: '35% 15%', scale: 1.38};
 const useCamera = () => {
   const f = useCurrentFrame();
-  const t = f / FPS;
+  const t = toSrc(f / FPS);
   const since = ((t - BEAT.phase) % BEAT.period + BEAT.period) % BEAT.period;
   const beat = 1 + 0.022 * Math.exp(-since / 0.11);
   const face = interpolate(t, [FACE.t, FACE.t + 0.35, FACE.t + FACE.d - 0.25, FACE.t + FACE.d], [1, FACE.scale, FACE.scale, 1], {...clamp, easing: Easing.out(Easing.cubic)});
@@ -511,7 +514,14 @@ export const Vlog: React.FC<{showSafeZone: boolean}> = ({showSafeZone}) => {
     <AbsoluteFill style={{background: 'black'}}>
       <style>{fontCss}</style>
       <AbsoluteFill style={cam}>
-        <OffthreadVideo src={staticFile('media/source.mp4')} style={{width: '100%', height: '100%', objectFit: 'cover'}} volume={1} />
+        {SEG_OUT.map((sg, i) => {
+          const len = Math.round(sg.len * FPS);
+          return (
+            <Sequence key={i} from={Math.round(sg.out * FPS)} durationInFrames={len}>
+              <OffthreadVideo src={staticFile('media/source.mp4')} startFrom={Math.round(sg.src * FPS)} style={{width: '100%', height: '100%', objectFit: 'cover'}} volume={(fr) => interpolate(fr, [0, 3, len - 3, len], [0, 1, 1, 0], clamp)} />
+            </Sequence>
+          );
+        })}
         {/* tag yang melekat pada badan, ikut gerak kamera */}
         <At t={21.0} d={2.95}>{(n) => <OutfitTags frames={n} t0={21.0} />}</At>
       </AbsoluteFill>
@@ -569,25 +579,27 @@ export const Vlog: React.FC<{showSafeZone: boolean}> = ({showSafeZone}) => {
 
       {/* ---- Wipes ---- */}
       {WIPES.map((w, i) => (
-        <Sequence key={`w${i}`} from={Math.round(w.at * FPS) - 9} durationInFrames={19} layout="none">
+        <Sequence key={`w${i}`} from={Math.round((toOut(w.at, 'start') as number) * FPS) - 9} durationInFrames={19} layout="none">
           <Wipe colors={w.colors} />
         </Sequence>
       ))}
 
       {/* ---- Audio ---- */}
-      <Sequence from={Math.round(MUSIC.from * FPS)} durationInFrames={Math.round((MUSIC.to - MUSIC.from) * FPS)} layout="none">
-        <Audio src={staticFile(MUSIC.src)} volume={(fr) => MUSIC.volume * interpolate(fr, [0, 10, (MUSIC.to - MUSIC.from) * FPS - 30, (MUSIC.to - MUSIC.from) * FPS], [0, 1, 1, 0], clamp)} />
-      </Sequence>
+      <At t={MUSIC.from} d={MUSIC.to - MUSIC.from}>{(n) => <Audio src={staticFile(MUSIC.src)} volume={(fr) => MUSIC.volume * interpolate(fr, [0, 10, n - 24, n], [0, 1, 1, 0], clamp)} />}</At>
       {WIPES.map((w, i) => (
-        <Sequence key={`ws${i}`} from={Math.round(w.at * FPS) - 8} layout="none">
+        <Sequence key={`ws${i}`} from={Math.round((toOut(w.at, 'start') as number) * FPS) - 8} layout="none">
           <Audio src={staticFile('sfx/whoosh.wav')} volume={0.45} />
         </Sequence>
       ))}
-      {SFX.map((s, i) => (
-        <Sequence key={`s${i}`} from={Math.round(s.at * FPS)} layout="none">
-          <Audio src={staticFile(`sfx/${s.s}.wav`)} volume={s.v ?? 0.55} />
-        </Sequence>
-      ))}
+      {SFX.map((s, i) => {
+        const o = toOut(s.at, 'point');
+        if (o === null) return null;
+        return (
+          <Sequence key={`s${i}`} from={Math.round(o * FPS)} layout="none">
+            <Audio src={staticFile(`sfx/${s.s}.wav`)} volume={s.v ?? 0.55} />
+          </Sequence>
+        );
+      })}
       {showSafeZone && <SafeGuide />}
     </AbsoluteFill>
   );
