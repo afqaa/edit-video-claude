@@ -38,7 +38,7 @@ const ShotView: React.FC<{s: Shot}> = ({s}) => {
   const [a, b] = s.z ?? [1.0, 1.03];
   const n = Math.round(s.dur * fps);
   // "punch" kecil pada setiap cut, kemudian push perlahan
-  const punch = s.still ? 0 : interpolate(f, [0, 7], [0.045, 0], {extrapolateRight: 'clamp', easing: Easing.out(Easing.cubic)});
+  const punch = s.still ? 0 : interpolate(f, [0, 16], [0.025, 0], {extrapolateRight: 'clamp', easing: Easing.out(Easing.cubic)});
   const vid = {width: 1080, height: 1920, transformOrigin: s.o ?? '55% 35%', transform: `scale(${interpolate(f, [0, n], [a, b]) + punch})`};
   return (
     <AbsoluteFill style={{overflow: 'hidden'}}>
@@ -74,10 +74,10 @@ const Compare: React.FC = () => {
       <AbsoluteFill style={{clipPath: `inset(0 ${100 - e}% 0 0)`}}>
         <OffthreadVideo muted src={clip('4780')} trimBefore={468} playbackRate={0.3} style={vid} />
       </AbsoluteFill>
-      <div style={{position: 'absolute', top: 0, height: 1920, width: 5, left: `${e}%`, marginLeft: -2, background: '#fff6f1', opacity: e > 0.5 ? 1 : 0}}>
+      <div style={{position: 'absolute', top: 0, height: 1920, width: 5, left: `${e}%`, marginLeft: -2, background: '#eccf9b', opacity: e > 0.5 ? 1 : 0}}>
         <svg viewBox="0 0 100 100" width={96} height={96} style={{position: 'absolute', left: -46, top: 860}}>
-          <circle cx={50} cy={50} r={46} fill="#fff6f1" />
-          <path d="M38 34 L22 50 L38 66 M62 34 L78 50 L62 66" fill="none" stroke="#a90f63" strokeWidth={7} strokeLinecap="round" strokeLinejoin="round" />
+          <circle cx={50} cy={50} r={46} fill="#eccf9b" />
+          <path d="M38 34 L22 50 L38 66 M62 34 L78 50 L62 66" fill="none" stroke="#3a0a1f" strokeWidth={7} strokeLinecap="round" strokeLinejoin="round" />
         </svg>
       </div>
     </AbsoluteFill>
@@ -85,13 +85,20 @@ const Compare: React.FC = () => {
 };
 
 const SFX: [number, string, number][] = [
-  [0, 'shutter', 0.55], [1, 'ding', 0.4],
-  ...[2, 4, 22, 27].map((c): [number, string, number] => [c - 0.3, 'whoosh', 0.55]),
-  [2.5, 'drop', 0.3], [2.75, 'sparkle', 0.35], [5, 'shutter', 0.35],
-  ...[4.32, 6.32, 7.8, 8.3, 9.5, 11.7, 17, 22.32, 23, 24, 25, 26].map((t): [number, string, number] => [t, 'pop', 0.5]),
-  [13.15, 'pop', 0.3], [13.45, 'pop', 0.3], [13.75, 'pop', 0.3], [6.4, 'spray', 0.25], [17.08, 'ding', 0.3], [17.3, 'sparkle', 0.35], [19.2, 'whoosh', 0.45], [20.5, 'whoosh', 0.35], [23.5, 'sparkle', 0.3],
-  [27.25, 'chime', 0.45], [29, 'tape', 0.3], ...[29.6, 29.9, 30.2].map((t): [number, string, number] => [t, 'pop', 0.45]), [31, 'ding', 0.45], [31.5, 'pop', 0.4],
+  [0, 'shutter', 0.3], [1, 'ding', 0.25],
+  ...[2, 4, 22, 27].map((c): [number, string, number] => [c - 0.35, 'whoosh', 0.35]),
+  [2.35, 'whoosh', 0.2], [2.8, 'chime', 0.35], [3.1, 'sparkle', 0.25], [5, 'shutter', 0.2],
+  [6.32, 'sparkle', 0.15], [7.8, 'ding', 0.15], [8.3, 'ding', 0.15],
+  [17.08, 'ding', 0.22], [17.3, 'sparkle', 0.3], [19.2, 'whoosh', 0.25], [20.5, 'whoosh', 0.2], [23.5, 'sparkle', 0.2],
+  [27.25, 'chime', 0.35], [29, 'whoosh', 0.22], [29.3, 'sparkle', 0.22], [31, 'chime', 0.3],
 ];
+
+// Cahaya emas melintas selepas transisi
+const Leak: React.FC = () => {
+  const f = useCurrentFrame();
+  const x = interpolate(f, [0, 42], [-20, 110]);
+  return <AbsoluteFill style={{mixBlendMode: 'screen', opacity: interpolate(f, [0, 8, 42], [0, 0.55, 0]), background: `radial-gradient(ellipse 45% 70% at ${x}% 12%, #d99a4e, transparent 75%)`}} />;
+};
 
 const Guides = () => (
   <AbsoluteFill>
@@ -102,7 +109,7 @@ const Guides = () => (
 export const Grwm: React.FC<{guides: boolean}> = ({guides}) => {
   const {fps, durationInFrames} = useVideoConfig();
   return (
-    <AbsoluteFill style={{background: '#fff6f1'}}>
+    <AbsoluteFill style={{background: '#d9b982'}}>
       {SHOTS.map((s) => (
         <Sequence key={s.at} from={Math.round(s.at * fps)} durationInFrames={Math.round(s.dur * fps)}><ShotView s={s} /></Sequence>
       ))}
@@ -111,10 +118,12 @@ export const Grwm: React.FC<{guides: boolean}> = ({guides}) => {
         <Half src="4780" from={14.7} rate={0.7} top={964} y={0} hit={30} />
       </Sequence>
       <Sequence from={570} durationInFrames={90}><Compare /></Sequence>
+      <AbsoluteFill style={{background: 'radial-gradient(ellipse 78% 72% at 50% 42%, transparent 55%, rgba(24,3,12,.55) 100%)'}} />
+      {[4, 22, 27].map((t) => <Sequence key={`l${t}`} from={t * fps} durationInFrames={42}><Leak /></Sequence>)}
       <OffthreadVideo muted transparent src={staticFile('overlay.webm')} style={{position: 'absolute', width: 1080, height: 1920}} />
       {guides ? <Guides /> : null}
-      <Audio src={staticFile('upbeat-pop.m4a')} trimBefore={18 * fps}
-        volume={(f) => 0.75 * interpolate(f, [0, 4, durationInFrames - 45, durationInFrames - 2], [0, 1, 1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'})} />
+      <Audio src={staticFile('lux-lounge.m4a')}
+        volume={(f) => 0.9 * interpolate(f, [0, 4, durationInFrames - 45, durationInFrames - 2], [0, 1, 1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'})} />
       {SFX.map(([t, n, v], i) => (
         <Sequence key={i} from={Math.round(t * fps)}><Audio src={staticFile(`sfx/${n}.wav`)} volume={v} /></Sequence>
       ))}

@@ -6,10 +6,10 @@
 <title>GRWM overlay</title>
 <script src="assets/gsap.min.js"></script>
 <style>
-@font-face{font-family:"Instrument Serif";src:url(assets/instrument-serif-latin-400-normal.woff2) format("woff2");font-style:normal;font-weight:400}
-@font-face{font-family:"Instrument Serif";src:url(assets/instrument-serif-latin-400-italic.woff2) format("woff2");font-style:italic;font-weight:400}
+@font-face{font-family:"Bodoni Moda";src:url(assets/bodoni-moda-latin-400-normal.woff2) format("woff2");font-style:normal;font-weight:400}
+@font-face{font-family:"Bodoni Moda";src:url(assets/bodoni-moda-latin-400-italic.woff2) format("woff2");font-style:italic;font-weight:400}
 @font-face{font-family:"Figtree";src:url(assets/figtree-latin-wght-normal.woff2) format("woff2");font-weight:300 900}
-:root{--pink:#a90f63;--deep:#4a0a2e;--cream:#fff6f1;--lilac:#d9c3ea}
+:root{--pink:#3a0a1f;--deep:#2a0716;--cream:#fbf4ea;--lilac:#d9b982;--gold:linear-gradient(100deg,#f7e6c4,#d3ab6c 38%,#f3dcb0 60%,#bd9052)}
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{width:1080px;height:1920px;background:transparent;overflow:hidden}
 #root{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:"Figtree",sans-serif;color:var(--cream)}
@@ -18,7 +18,7 @@ html,body{width:1080px;height:1920px;background:transparent;overflow:hidden}
 .strip>span{display:block;white-space:nowrap}
 .pink{background:var(--pink);color:var(--cream)}
 .cream{background:var(--cream);color:var(--deep)}
-.serif{font-family:"Instrument Serif",serif;font-weight:400;letter-spacing:-.01em}
+.serif{font-family:"Bodoni Moda",serif;font-weight:400;letter-spacing:-.01em}
 /* Safe zone: x 64-940, y 250-1440 */
 .tag{left:64px;font-weight:700;font-size:38px;line-height:1;padding:17px 24px 18px}
 #hook{left:64px;top:872px}
@@ -81,7 +81,7 @@ html,body{width:1080px;height:1920px;background:transparent;overflow:hidden}
 .mini{position:absolute;left:0;top:0;transform:scale(.481);transform-origin:0 0;perspective:1500px}
 .boom{width:270px;height:270px}
 .boom svg{position:absolute;inset:0;overflow:visible}
-.boom span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:"Instrument Serif",serif;font-style:italic;font-size:104px;line-height:1;padding-bottom:14px;color:var(--cream)}
+.boom span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:"Bodoni Moda",serif;font-style:italic;font-size:104px;line-height:1;padding-bottom:14px;color:var(--cream)}
 .bl i{position:absolute;top:0;width:217px;height:1920px}
 .num{clip-path:inset(0% 0% 100% 0%)}
 .strip:not(.abs){position:relative}
@@ -99,6 +99,46 @@ html,body{width:1080px;height:1920px;background:transparent;overflow:hidden}
 #mix span{position:absolute;inset:0;text-align:center;font-size:200px;line-height:.98;color:var(--pink)}
 #mtr{left:64px;top:1430px;width:560px;height:6px;background:rgba(255,246,241,.6)}
 #mtp{position:absolute;inset:0;background:var(--pink);transform-origin:0 50%}
+/* ===== gaya mewah: wain + emas champagne ===== */
+.serif{letter-spacing:0}
+.strip.pink{background:linear-gradient(115deg,#561031,#2a0616);box-shadow:inset 0 0 0 2px rgba(227,196,143,.8)}
+.strip.cream{color:var(--deep)}
+.tag{font-weight:600}
+#hook .a{font-size:101px;padding:18px 32px 26px}
+#hook b svg{bottom:-24px}
+#intro .a{font-size:128px;padding:12px 34px 26px}
+.step .t{font-size:84px;padding:14px 32px 24px}
+.step .d,#intro .b{font-weight:500}
+#rc{stroke:#f3dcb0;stroke-width:5}#rc2{stroke:#e3c48f}
+.tap{border:3px solid #f3dcb0}
+#check{background:linear-gradient(115deg,#561031,#2a0616);border:3px solid #e3c48f}#check svg{display:block}
+#ck{stroke:#f3dcb0;stroke-width:8}
+.star path{fill:#fff3d6}
+#mfr{border:2px solid #e3c48f}.cr{border:5px solid #f3dcb0}
+#mix{background:linear-gradient(115deg,#561031,#2a0616);box-shadow:inset 0 0 0 2px rgba(227,196,143,.8)}
+#mix span{font-size:140px;line-height:1.4;color:#f3dcb0}
+#mtr{height:4px}#mtp{background:var(--gold)}
+#map{box-shadow:inset 0 0 0 3px #d9b982}
+.bl i{background-size:100% 100%}
+.num{width:876px;text-align:center}.num i{color:#f3dcb0}
+#zones circle{fill:#d3a05c}
+#stt,#stn{left:64px;width:876px;text-align:center;color:transparent;background:var(--gold);-webkit-background-clip:text;background-clip:text}
+#stt{top:282px;font-size:128px;padding-bottom:40px}
+#stn{top:1262px;font-size:80px;padding-bottom:20px}
+.or{stroke:#e3c48f;stroke-width:2}#orb circle{fill:#f3dcb0}
+#spot{left:-170px;top:150px;width:1360px;height:1360px;border-radius:50%;background:radial-gradient(closest-side,rgba(247,214,160,.5),rgba(214,120,140,.2) 45%,transparent)}
+#beam{left:110px;top:-60px;width:800px;height:1200px;background:linear-gradient(180deg,rgba(255,232,190,.34),rgba(255,232,190,0));clip-path:polygon(42% 0,58% 0,100% 100%,0 100%);filter:blur(14px)}
+#pod{left:160px;top:1050px;width:700px;height:190px;overflow:visible}
+.du{border-radius:50%;background:#ffe9bf}
+#recap{background:linear-gradient(120deg,#5a1033,#2a0616 70%);box-shadow:inset 0 0 0 3px #d9b982,0 26px 60px rgba(20,2,10,.5)}
+#recap .side{left:3px;top:3px;width:285px;height:308px;background:radial-gradient(circle at 50% 42%,#fffaf0,#f0d9ae 60%,#d3ab6c)}
+#recap h2{top:36px;font-size:52px;padding-bottom:12px;color:transparent;background:var(--gold);-webkit-background-clip:text;background-clip:text}
+#rl{background:var(--gold);height:2px}
+#recap li{color:var(--cream);font-weight:500}#recap li path{stroke:#eccf9b;stroke-width:2.6}
+#cta.strip.pink{background:var(--gold);color:#2a0616;box-shadow:none}
+#sv0{stroke:#3a0a1f}#sv1{fill:#3a0a1f}
+.strip>em.sh{background:linear-gradient(100deg,transparent,rgba(255,240,210,.45),transparent)}
+#cta .sh{background:linear-gradient(100deg,transparent,rgba(255,255,255,.8),transparent)}
 </style>
 </head>
 <body>
@@ -127,9 +167,10 @@ html,body{width:1080px;height:1920px;background:transparent;overflow:hidden}
   <div id="wipes"></div>
   <div class="abs cream" id="map"><svg viewBox="0 0 160 200"><path id="mf" d="M80 14 C122 14 140 48 138 88 C136 134 110 184 80 184 C50 184 24 134 22 88 C20 48 38 14 80 14 Z" pathLength="1"/><path class="mt" d="M46 78 Q58 70 70 78 M90 78 Q102 70 114 78 M80 84 V112 M64 140 Q80 150 96 140"/><g id="zones"><circle cx="46" cy="106" r="17"/><circle cx="80" cy="164" r="13"/><circle cx="114" cy="106" r="17"/><circle cx="80" cy="104" r="11"/></g></svg></div>
   <div class="abs panel" id="stc" style="background:var(--lilac)"></div>
-  <div class="abs panel" id="stp" style="background:radial-gradient(circle at 47% 44%,#ffffff 0,#fff6f1 38%,#f3dbe6 100%);overflow:hidden">
+  <div class="abs panel" id="stp" style="background:radial-gradient(circle at 47% 44%,#8a1f4c 0,#4a0b27 42%,#1c030d 100%);overflow:hidden">
+    <div class="abs" id="spot"></div><div class="abs" id="beam"></div><div id="dust"></div>
     <svg class="abs" id="srays" viewBox="-540 -540 1080 1080"><circle class="or" id="or0" r="300" pathLength="1"/><circle class="or" id="or1" r="345" pathLength="1"/><circle class="or" id="or2" r="388" pathLength="1"/><g id="orb"><circle cx="0" cy="-388" r="13"/><circle cx="-336" cy="194" r="9"/></g></svg>
-    <div class="abs" id="shd"></div>
+    <svg class="abs" id="pod" viewBox="0 0 700 190"><defs><linearGradient id="pg" x1="0" x2="1"><stop offset="0" stop-color="#1c030d"/><stop offset=".35" stop-color="#7a1742"/><stop offset=".6" stop-color="#4a0b27"/><stop offset="1" stop-color="#1c030d"/></linearGradient><linearGradient id="gg" x1="0" x2="1"><stop offset="0" stop-color="#bd9052"/><stop offset=".4" stop-color="#fbecca"/><stop offset="1" stop-color="#bd9052"/></linearGradient><radialGradient id="pt"><stop offset="0" stop-color="#1c030d"/><stop offset=".55" stop-color="#6d1339"/><stop offset="1" stop-color="#8a1f4c"/></radialGradient></defs><path d="M10 62 V122 A340 52 0 0 0 690 122 V62Z" fill="url(#pg)"/><path d="M10 122 A340 52 0 0 0 690 122" fill="none" stroke="url(#gg)" stroke-width="4"/><ellipse cx="350" cy="62" rx="340" ry="52" fill="url(#pt)" stroke="url(#gg)" stroke-width="5"/></svg>
     <div class="abs serif" id="stt"><i>Ni rahsianya</i></div>
     <div class="abs" id="stage3"><div class="c3" id="c3a"></div></div>
     <div class="abs serif" id="stn">Cushion SKINTIFIC</div>
@@ -150,7 +191,7 @@ const STEPS=[
 $("#steps").innerHTML=STEPS.map((s,i)=>`<div class="abs step" id="s${i}"><div class="strip pink t serif"><span>${s.t}</span></div>${s.d?`<div class="strip cream d"><span>${s.d}</span></div>`:""}</div>`).join("");
 const CUTS=[[20,"Siapkan look"],[25,"Hasilnya"]];
 const cols=c=>[0,1,2,3,4].map(k=>`<i style="left:${k*216}px;background:${c}"></i>`).join("");
-$("#wipes").innerHTML=CUTS.map((c,i)=>`<div class="abs panel bl" id="wc${i}">${cols("var(--lilac)")}</div><div class="abs panel bl" id="wp${i}">${cols("var(--pink)")}</div><div class="abs num serif" id="n${i}" style="font-size:170px"><i>${c[1]}</i></div>`).join("");
+$("#wipes").innerHTML=CUTS.map((c,i)=>`<div class="abs panel bl" id="wc${i}">${cols("linear-gradient(90deg,#bd9052,#fbecca 45%,#bd9052)")}</div><div class="abs panel bl" id="wp${i}">${cols("linear-gradient(90deg,#22040f,#5c1134 45%,#22040f)")}</div><div class="abs num serif" id="n${i}" style="font-size:124px"><i>${c[1]}</i></div>`).join("");
 // kilauan: masa, x, y, saiz
 const ST=[[15.3,480,300,96],[15.42,360,440,60],[15.54,900,620,52],[21.55,470,560,80],[25.45,280,300,110],[25.6,200,440,64],[25.75,890,330,72]];
 $("#stars").innerHTML=ST.map((s,i)=>`<svg class="abs star" id="x${i}" viewBox="0 0 100 100" style="left:${s[1]-s[3]/2}px;top:${s[2]-s[3]/2}px;width:${s[3]}px;height:${s[3]}px"><path d="M50 0 C54 34 66 46 100 50 C66 54 54 66 50 100 C46 66 34 54 0 50 C34 46 46 34 50 0Z"/></svg>`).join("");
@@ -175,10 +216,10 @@ STEPS.forEach((s,i)=>{
 });
 CUTS.forEach(([c],i)=>{
   const col=id=>id+" i";
-  tl.fromTo(col("#wc"+i),{yPercent:101},{yPercent:0,duration:.24,ease:"power3.out",stagger:.04},c-.42);
-  tl.fromTo(col("#wp"+i),{yPercent:101},{yPercent:0,duration:.2,ease:"power3.out",stagger:.035},c-.36);
-  tl.to(col("#wp"+i),{yPercent:-101,duration:.28,ease:"power3.inOut",stagger:.035},c+.2);
-  tl.to(col("#wc"+i),{yPercent:-101,duration:.28,ease:"power3.inOut",stagger:.04},c+.25);
+  tl.fromTo(col("#wc"+i),{yPercent:101},{yPercent:0,duration:.3,ease:"power2.out",stagger:.04},c-.5);
+  tl.fromTo(col("#wp"+i),{yPercent:101},{yPercent:0,duration:.3,ease:"power2.out",stagger:.04},c-.485);
+  tl.to(col("#wp"+i),{yPercent:-101,duration:.28,ease:"power3.inOut",stagger:.04},c+.22);
+  tl.to(col("#wc"+i),{yPercent:-101,duration:.28,ease:"power3.inOut",stagger:.04},c+.235);
   tl.fromTo("#n"+i,{clipPath:"inset(0% 0% 100% 0%)",y:70},{clipPath:"inset(0% 0% -20% 0%)",y:0,duration:.3,ease:IN},c-.2);
   tl.to("#n"+i,{clipPath:"inset(100% 0% -20% 0%)",y:-50,duration:.18,ease:OUT},c+.15);
   tl.set("#n"+i,{autoAlpha:0},c+.34);
@@ -254,17 +295,21 @@ const LID=u=>`<svg viewBox="0 0 520 520" style="transform:translateZ(44px)"><def
 ["#c3a","#c3b"].forEach((id,n)=>{let h="";for(let z=-42;z<=42;z+=3)h+=`<div style="transform:translateZ(${z}px);background:${z>-6&&z<3?"#f3a9cd":z>=3?"linear-gradient(100deg,#c71c79,#8d0a50)":"linear-gradient(100deg,#a90f63,#720741)"}"></div>`;
   $(id).innerHTML=h+'<div style="transform:translateZ(-44px) rotateY(180deg);background:radial-gradient(circle at 35% 28%,#e0358f,#bd1470 45%,#8d0a50)"></div>'+LID(n)+'<div class="gl" style="transform:translateZ(45px)"></div>';});
 tl.fromTo("#stc",{yPercent:101},{yPercent:0,duration:.2,ease:"power3.out"},1.7);
-tl.fromTo("#stp",{yPercent:101},{yPercent:0,duration:.2,ease:"power3.out"},1.77);
+tl.fromTo("#stp",{yPercent:101},{yPercent:0,duration:.2,ease:"power3.out"},1.713);
 [0,1,2].forEach(k=>draw("#or"+k,2.1+k*.12,.7));
 tl.fromTo("#orb",{rotation:-60,autoAlpha:0,svgOrigin:"0 0"},{rotation:40,autoAlpha:1,duration:1.9,ease:"power2.out"},2.2);
-tl.fromTo("#shd",{scale:.2,autoAlpha:0},{scale:1,autoAlpha:1,duration:.5,ease:"power3.out"},2.5);
+tl.fromTo("#pod",{y:260,autoAlpha:0},{y:0,autoAlpha:1,duration:.6,ease:IN},2.05);
+tl.fromTo("#spot",{scale:.4,autoAlpha:0},{scale:1,autoAlpha:1,duration:.9,ease:"power2.out"},2.2);
+tl.fromTo("#beam",{autoAlpha:0},{autoAlpha:1,duration:.5},2.15);
+$("#dust").innerHTML=Array.from({length:34},(_,i)=>{const z=4+(i*7)%9;return `<div class="abs du" id="du${i}" style="left:${(i*173)%1040+20}px;top:${(i*311)%1500+250}px;width:${z}px;height:${z}px"></div>`}).join("");
+for(let i=0;i<34;i++)tl.fromTo("#du"+i,{y:60,autoAlpha:0},{keyframes:[{autoAlpha:.25+(i%4)*.2,y:0,duration:.5},{autoAlpha:.1,y:-90-(i%5)*22,duration:1.4}]},1.95+(i%6)*.05);
 tl.fromTo("#c3a .gl",{backgroundPosition:"100% 0"},{backgroundPosition:"0% 0",duration:.8,ease:"power2.inOut"},3.05);
 [31.3,33].forEach(t=>tl.fromTo("#c3b .gl",{backgroundPosition:"100% 0"},{backgroundPosition:"0% 0",duration:.8,ease:"power2.inOut",immediateRender:false},t));
 tl.fromTo("#stt",{y:300},{y:0,duration:.6,ease:IN},1.8);
 tl.fromTo("#stage3",{y:-1300,scale:.7},{y:0,scale:1,duration:.55,ease:"back.out(1.3)"},2.35);
-tl.fromTo("#c3a",{rotationY:-540,rotationX:22},{rotationY:-18,rotationX:8,duration:1.35,ease:"power3.out"},2.35);
+tl.fromTo("#c3a",{rotationY:-540,rotationX:22},{rotationY:-14,rotationX:5,duration:1.4,ease:"power3.out"},2.35);
 tl.fromTo("#stn",{clipPath:clip0,y:40},{clipPath:clip1,y:0,duration:.4,ease:IN},3);
-tl.to("#stp",{yPercent:-101,duration:.3,ease:"power3.inOut"},3.8);tl.to("#stc",{yPercent:-101,duration:.3,ease:"power3.inOut"},3.87);
+tl.to("#stp",{yPercent:-101,duration:.3,ease:"power3.inOut"},3.8);tl.to("#stc",{yPercent:-101,duration:.3,ease:"power3.inOut"},3.815);
 tl.fromTo("#c3b",{rotationY:-720,rotationX:10},{rotationY:-14,rotationX:6,duration:2,ease:"power3.out"},29.1);
 tl.to("#c3b",{rotationY:24,duration:1.2,yoyo:true,repeat:1,ease:"sine.inOut"},31.2);
 // --- peta muka: kawasan terisi ikut tepukan dalam klip
