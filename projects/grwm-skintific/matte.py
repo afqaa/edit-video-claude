@@ -28,7 +28,7 @@ for f, a in matte(frames('4780', 15.6, 0.52, 30)):
 m = a > 128
 l, n = nd.label(m); m = l == (1 + np.argmax(nd.sum(m, l, range(1, n + 1))))
 a = np.where(nd.binary_dilation(m, iterations=4), a, 0)
-ring = np.clip((16 - nd.distance_transform_edt(~m)) , 0, 1)          # outline 16px
+ring = np.clip((9 - nd.distance_transform_edt(~m)) , 0, 1)          # outline 9px
 al = a[..., None] / 255.
 rgb = f * al + np.array([255, 246, 241]) * (1 - al)
 Image.fromarray(np.dstack([rgb, np.maximum(a, ring * 255)]).astype(np.uint8)).save(D + 'freeze.png')
