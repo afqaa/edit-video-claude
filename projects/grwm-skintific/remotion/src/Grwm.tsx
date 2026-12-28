@@ -7,20 +7,20 @@ const SHOTS: Shot[] = [
   // Cushion (fokus utama)
   {at: 2, dur: 2.5, src: '4777', from: 0.9, rate: 1.3, z: [1.0, 1.05]},
   {at: 4.5, dur: 1.5, src: '4780', from: 0.7, rate: 1.6},
-  {at: 6, dur: 1, src: '4780', from: 5.0, rate: 1.5, z: [1.22, 1.26], o: '40% 28%'},
+  {at: 6, dur: 1, src: '4780', from: 5.0, rate: 1.5, z: [1.22, 1.26], o: '60% 28%'},
   {at: 7, dur: 1, src: '4780', from: 9.0, rate: 1.5},
-  {at: 8, dur: 2, src: '4780', from: 14.9, rate: 1.2, z: [1.0, 1.1], o: '40% 30%'},
+  {at: 8, dur: 2, src: '4780', from: 14.9, rate: 1.2, z: [1.0, 1.1], o: '60% 30%'},
   // Montaj pantas, 1 saat setiap langkah
-  {at: 10, dur: 1, src: '4784', from: 5.4, rate: 1.5, z: [1.35, 1.4], o: '34% 33%'},
-  {at: 11, dur: 0.5, src: '4785', from: 3.4, rate: 1.5, z: [1.4, 1.45], o: '34% 32%'},
-  {at: 11.5, dur: 0.5, src: '4785', from: 18.2, rate: 1, z: [1.3, 1.36], o: '40% 32%'},
-  {at: 12, dur: 1, src: '4786', from: 7.2, rate: 1.5, z: [1.4, 1.45], o: '20% 18%'},
-  {at: 13, dur: 0.5, src: '4787', from: 4.0, rate: 1.4, z: [1.15, 1.2], o: '30% 18%'},
-  {at: 13.5, dur: 0.5, src: '4787', from: 11.25, rate: 1, z: [1.3, 1.35], o: '30% 20%'},
-  {at: 14, dur: 1, src: '4788', from: 9.0, rate: 1.5, z: [1.4, 1.45], o: '30% 8%'},
+  {at: 10, dur: 1, src: '4784', from: 5.4, rate: 1.5, z: [1.35, 1.4], o: '66% 33%'},
+  {at: 11, dur: 0.5, src: '4785', from: 3.4, rate: 1.5, z: [1.4, 1.45], o: '66% 32%'},
+  {at: 11.5, dur: 0.5, src: '4785', from: 18.2, rate: 1, z: [1.3, 1.36], o: '60% 32%'},
+  {at: 12, dur: 1, src: '4786', from: 7.2, rate: 1.5, z: [1.4, 1.45], o: '80% 18%'},
+  {at: 13, dur: 0.5, src: '4787', from: 4.0, rate: 1.4, z: [1.15, 1.2], o: '70% 18%'},
+  {at: 13.5, dur: 0.5, src: '4787', from: 11.5, rate: 1, z: [1.3, 1.35], o: '70% 20%'},
+  {at: 14, dur: 1, src: '4788', from: 9.0, rate: 1.5, z: [1.4, 1.45], o: '70% 8%'},
   // Hasil
   {at: 15, dur: 2, src: '4790', from: 0.2, rate: 1, z: [1.12, 1.0], o: '50% 30%'},
-  {at: 17, dur: 3, src: '4790', from: 4.6, rate: 1, z: [1.0, 1.05], o: '45% 30%'},
+  {at: 17, dur: 3, src: '4790', from: 4.6, rate: 1, z: [1.0, 1.05], o: '55% 30%'},
 ];
 
 const clip = (n: string) => staticFile(`clips/${n}.mp4`);
@@ -35,7 +35,7 @@ const ShotView: React.FC<{s: Shot}> = ({s}) => {
   return (
     <AbsoluteFill style={{overflow: 'hidden'}}>
       <OffthreadVideo muted src={clip(s.src)} trimBefore={Math.round(s.from * fps)} playbackRate={s.rate}
-        style={{width: 1080, height: 1920, transformOrigin: s.o ?? '45% 35%', transform: `scale(${interpolate(f, [0, n], [a, b]) + punch})`}} />
+        style={{width: 1080, height: 1920, transformOrigin: s.o ?? '55% 35%', transform: `scale(${interpolate(f, [0, n], [a, b]) + punch})`}} />
     </AbsoluteFill>
   );
 };
@@ -45,7 +45,7 @@ const Half: React.FC<{src: string; from: number; rate: number; top: number; y: n
   return (
     <div style={{position: 'absolute', top, left: 0, width: 1080, height: 956, overflow: 'hidden'}}>
       <OffthreadVideo muted src={clip(src)} trimBefore={Math.round(from * 30)} playbackRate={rate}
-        style={{position: 'absolute', left: 0, top: y, width: 1080, height: 1920, transformOrigin: '45% 25%', transform: `scale(${interpolate(f, [0, 60], [1.0, 1.04]) + (f < hit ? 0 : interpolate(f, [hit, hit + 9], [0.08, 0.03], {extrapolateRight: 'clamp', easing: Easing.out(Easing.cubic)}))})`}} />
+        style={{position: 'absolute', left: 0, top: y, width: 1080, height: 1920, transformOrigin: '55% 25%', transform: `scale(${interpolate(f, [0, 60], [1.0, 1.04]) + (f < hit ? 0 : interpolate(f, [hit, hit + 9], [0.08, 0.03], {extrapolateRight: 'clamp', easing: Easing.out(Easing.cubic)}))})`}} />
     </div>
   );
 };
@@ -54,7 +54,7 @@ const SFX: [number, string, number][] = [
   [0, 'shutter', 0.55], [1, 'ding', 0.4],
   ...[2, 10, 15].map((c): [number, string, number] => [c - 0.3, 'whoosh', 0.55]),
   ...[2.32, 4.5, 6, 7, 10.32, 11, 12, 13, 14].map((t): [number, string, number] => [t, 'pop', 0.5]),
-  [8, 'sparkle', 0.4], [11.5, 'sparkle', 0.3], [15.25, 'chime', 0.45], [16.5, 'pop', 0.5], [16.65, 'ding', 0.35],
+  [8, 'sparkle', 0.4], [2.4, 'spray', 0.25], [8.6, 'ding', 0.4], [17.2, 'pop', 0.45], [11.5, 'sparkle', 0.3], [15.25, 'chime', 0.45], [16.5, 'pop', 0.5], [16.65, 'ding', 0.35],
 ];
 
 const Guides = () => (

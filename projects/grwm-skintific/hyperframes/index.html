@@ -34,16 +34,37 @@ html,body{width:1080px;height:1920px;background:transparent;overflow:hidden}
 .num{white-space:nowrap}
 .star{width:80px;height:80px}
 .star path{fill:var(--cream)}
+#hook b{font-weight:400;position:relative;display:inline-block}
+#hook b svg{position:absolute;left:0;bottom:-14px;width:100%;height:36px;overflow:visible}
+#ul,#arrow path,#rc,#rays path,#ck{fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1 2}
+#ul{stroke:var(--lilac);stroke-width:8}
+#arrow path{stroke:var(--pink);stroke-width:12}
+#ring{overflow:visible}
+#rc,#rays path{stroke:var(--cream);stroke-width:12}
+.tap{width:300px;height:300px;border:9px solid var(--cream);border-radius:50%}
+#check{left:64px;top:262px;width:150px;height:150px;border-radius:50%;background:var(--pink)}
+#ck{stroke:var(--cream);stroke-width:11}
+.count{left:64px;top:240px;font-size:300px;line-height:1;color:var(--pink);-webkit-text-stroke:14px var(--cream);paint-order:stroke fill}
+.count small{font-size:120px}
+#save{left:632px;top:1262px;width:112px;height:140px;overflow:visible}
+#sv0{fill:var(--cream);stroke:var(--pink);stroke-width:8;stroke-linejoin:round}
+#sv1{fill:var(--pink)}
 </style>
 </head>
 <body>
 <div id="root" data-composition-id="grwm" data-width="1080" data-height="1920" data-start="0" data-duration="20">
-  <div class="abs tag strip cream" id="before" style="left:auto;right:140px;top:264px"><span>Sebelum</span></div>
-  <div class="abs tag strip pink" id="after" style="left:auto;right:140px;top:1352px"><span>Lepas cushion</span></div>
+  <div class="abs tag strip cream" id="before" style="top:264px"><span>Sebelum</span></div>
+  <div class="abs tag strip pink" id="after" style="top:1352px"><span>Lepas cushion</span></div>
   <div class="abs" id="hook">
-    <div class="strip pink a serif"><span>Tengok beza dia!</span></div>
+    <div class="strip pink a serif"><span>Tengok <b>beza<svg viewBox="0 0 250 40"><path id="ul" d="M6 26 C60 8 120 34 244 12 C180 18 120 26 60 36" pathLength="1"/></svg></b> dia!</span></div>
   </div>
+  <svg class="abs" id="arrow" viewBox="0 0 200 150" style="left:70px;top:1190px;width:200px;height:150px"><path id="ar1" d="M24 138 C10 70 70 24 168 44" pathLength="1"/><path id="ar2" d="M130 12 L172 45 L128 74" pathLength="1"/></svg>
+  <svg class="abs" id="ring" viewBox="-300 -300 600 600" style="left:0;top:0;width:600px;height:600px"><circle id="rc" r="256" pathLength="1"/><g id="rays"></g></svg>
+  <div id="taps"></div>
   <div id="steps"></div>
+  <div class="abs" id="check"><svg viewBox="0 0 100 100"><path id="ck" d="M25 53 L43 71 L77 32" pathLength="1"/></svg></div>
+  <div id="counts"></div>
+  <svg class="abs" id="save" viewBox="0 0 80 100"><path id="sv0" d="M12 8 H68 V90 L40 68 L12 90 Z"/><path id="sv1" d="M12 8 H68 V90 L40 68 L12 90 Z"/></svg>
   <div id="stars"></div>
   <div id="wipes"></div>
 </div>
@@ -63,7 +84,7 @@ $("#steps").innerHTML=STEPS.map((s,i)=>`<div class="abs step" id="s${i}"><div cl
 const CUTS=[[2,"Ni rahsianya"],[10,"Lepas tu\u2026"],[15,"Hasilnya"]];
 $("#wipes").innerHTML=CUTS.map((c,i)=>`<div class="abs panel" id="wc${i}" style="background:var(--lilac)"></div><div class="abs panel" id="wp${i}" style="background:var(--pink)"><div class="abs num serif" id="n${i}" style="font-size:170px"><i>${c[1]}</i></div></div>`).join("");
 // kilauan: masa, x, y, saiz
-const ST=[[8.3,600,300,96],[8.42,720,440,60],[8.54,110,620,52],[11.55,610,560,80],[13.6,620,330,70],[15.4,800,300,110],[15.55,880,440,64],[15.7,140,330,72],[17.6,850,640,60]];
+const ST=[[8.3,480,300,96],[8.42,360,440,60],[8.54,970,620,52],[11.55,470,560,80],[13.6,460,330,70],[15.4,280,300,110],[15.55,200,440,64],[15.7,940,330,72],[17.6,230,640,60]];
 $("#stars").innerHTML=ST.map((s,i)=>`<svg class="abs star" id="x${i}" viewBox="0 0 100 100" style="left:${s[1]-s[3]/2}px;top:${s[2]-s[3]/2}px;width:${s[3]}px;height:${s[3]}px"><path d="M50 0 C54 34 66 46 100 50 C66 54 54 66 50 100 C46 66 34 54 0 50 C34 46 46 34 50 0Z"/></svg>`).join("");
 
 const tl=gsap.timeline({paused:true});
@@ -77,7 +98,7 @@ function strip(sel,a,b,dy){
 // frame pertama terus ada hook (thumbnail)
 tl.set("#before,#after,#hook .a",{clipPath:clip1},0);
 tl.fromTo("#hook",{scale:1.08,transformOrigin:"0 50%"},{scale:1,duration:.35,ease:IN},0);
-tl.fromTo("#after",{scale:1},{scale:1.12,transformOrigin:"100% 50%",duration:.15,yoyo:true,repeat:1,ease:"power2.out"},1);
+tl.fromTo("#after",{scale:1},{scale:1.12,transformOrigin:"0% 50%",duration:.15,yoyo:true,repeat:1,ease:"power2.out"},1);
 tl.set("#before,#after,#hook",{autoAlpha:0},2);
 STEPS.forEach((s,i)=>{
   const a=s.at+(s.late||(s.soft?0:.3)),b=s.end-(s.soft||s.k!==undefined?.12:.15);
@@ -96,6 +117,33 @@ ST.forEach((s,i)=>{
   tl.fromTo("#x"+i,{scale:0,rotation:-40},{scale:1,rotation:0,duration:.22,ease:"back.out(2)"},s[0]);
   tl.to("#x"+i,{scale:0,rotation:40,duration:.35,ease:"power2.in"},s[0]+.42);
 });
+// --- hook: garis bawah + anak panah
+const draw=(id,t,d)=>tl.fromTo(id,{strokeDashoffset:1.05},{strokeDashoffset:0,duration:d,ease:"power2.out"},t);
+draw("#ul",.3,.35);draw("#ar1",.75,.3);draw("#ar2",1,.18);
+tl.fromTo("#arrow",{autoAlpha:0},{autoAlpha:1,duration:.01},.75);tl.set("#arrow",{autoAlpha:0},2);
+// --- gelang ikut compact (kedudukan ditrack dari klip: masa, x, y, jejari)
+const TR=[[2.3,707,1046,227],[2.43,707,1033,228],[2.5,709,1021,226],[2.57,703,1026,216],[2.63,687,996,209],[2.7,665,980,203],[2.77,655,987,201],[2.9,663,988,193],[2.97,671,986,194],[3.03,676,1001,190]];
+$("#rays").innerHTML=[-150,-120,-90,-60,-30].map(a=>{const r=a*Math.PI/180;return `<path pathLength="1" d="M${290*Math.cos(r)} ${290*Math.sin(r)} L${340*Math.cos(r)} ${340*Math.sin(r)}"/>`}).join("");
+tl.set("#ring",{x:TR[0][1]-300,y:TR[0][2]-300,scale:TR[0][3]/227,autoAlpha:0},0);
+TR.slice(1).forEach((k,i)=>tl.to("#ring",{x:k[1]-300,y:k[2]-300,scale:k[3]/227,duration:k[0]-TR[i][0],ease:"none"},TR[i][0]));
+tl.set("#ring",{autoAlpha:1},2.34);draw("#rc",2.34,.32);draw("#rays path",2.55,.18);
+tl.to("#ring",{autoAlpha:0,duration:.1},2.96);
+// --- riak setiap tepukan (kedudukan puff ditrack)
+const TAP=[[4.7,522,415],[5.2,533,471],[6.4,850,610],[6.7,498,508]];
+$("#taps").innerHTML=TAP.map((k,i)=>[0,1].map(j=>`<div class="abs tap" id="t${i}${j}" style="left:${k[1]-150}px;top:${k[2]-150}px"></div>`).join("")).join("");
+TAP.forEach((k,i)=>[0,1].forEach(j=>tl.fromTo(`#t${i}${j}`,{scale:.45,autoAlpha:0},{keyframes:[{autoAlpha:.95,scale:.6,duration:.05},{autoAlpha:0,scale:1.25,duration:.4,ease:"power2.out"}]},k[0]+j*.1)));
+// --- tanda siap
+tl.fromTo("#check",{scale:0,rotation:-30},{scale:1,rotation:0,duration:.35,ease:"back.out(2)"},8.5);draw("#ck",8.65,.3);
+tl.to("#check",{scale:0,duration:.12,ease:OUT},9.6);
+// --- kiraan montaj
+$("#counts").innerHTML=[1,2,3,4,5].map(i=>`<div class="abs count serif" id="q${i}">${i}<small>/5</small></div>`).join("");
+[1,2,3,4,5].forEach(i=>{const t=9+i+(i===1?.3:0);
+  tl.fromTo("#q"+i,{scale:.4,rotation:-10,autoAlpha:0,transformOrigin:"0 50%"},{scale:1,rotation:0,autoAlpha:1,duration:.25,ease:"back.out(1.8)"},t);
+  tl.set("#q"+i,{autoAlpha:0},10+i);});
+// --- ikon save
+tl.fromTo("#save",{scale:0,transformOrigin:"50% 50%"},{scale:1,duration:.3,ease:"back.out(2)"},17);
+tl.fromTo("#sv1",{clipPath:"inset(100% 0% 0% 0%)"},{clipPath:"inset(0% 0% 0% 0%)",duration:.35,ease:"power2.inOut"},17.5);
+tl.to("#save",{scale:1.2,duration:.12,yoyo:true,repeat:1},17.85);tl.to("#save",{scale:1.2,duration:.12,yoyo:true,repeat:1},18.85);
 tl.set({}, {}, 20);
 window.__timelines=window.__timelines||{};window.__timelines["grwm"]=tl;
 })();
