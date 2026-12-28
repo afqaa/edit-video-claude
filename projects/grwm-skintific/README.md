@@ -17,5 +17,5 @@ Muzik dan SFX daripada repo `ai-vlog-editor` (dijana untuk projek itu). Klip dan
 
 
 Lapisan tambahan (sebelum render Remotion):
-- `hyperframes-behind/`: latar freeze-frame dan teks di belakang kepala, render ke `remotion/public/behind.webm`
+- `hyperframes-behind/`: teks di belakang kepala (saat 2-9; saat 0-2 tidak lagi digunakan), render ke `remotion/public/behind.webm`
 - `matte.py`: cutout orang guna Robust Video Matting (`pip install onnxruntime scipy pillow numpy`, model `rvm_mobilenetv3_fp32.onnx`)
