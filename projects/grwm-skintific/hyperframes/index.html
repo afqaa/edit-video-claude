@@ -52,30 +52,33 @@ html,body{width:1080px;height:1920px;background:transparent;overflow:hidden}
 #intro .b{font-size:46px;font-weight:700;line-height:1;padding:20px 34px 22px}
 #lead line{stroke:var(--cream);stroke-width:7;stroke-linecap:round}
 #lead circle{fill:var(--pink);stroke:var(--cream);stroke-width:7}
-#recap{left:64px;top:1010px;width:860px;padding:32px 36px;display:flex;align-items:center;gap:34px}
-#pic{position:relative;width:250px;height:250px;flex:none}
-#recap h2{font-size:78px;line-height:1;color:var(--pink);margin-bottom:20px;white-space:nowrap}
-#recap ul{list-style:none;display:grid;gap:14px}
-#recap li{display:flex;align-items:center;gap:14px;font-size:36px;font-weight:600;line-height:1.1}
-#recap li svg{width:34px;height:34px;flex:none}
-#recap li path{fill:none;stroke:var(--pink);stroke-width:5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1 2}
-#cta{left:64px;top:1328px;font-size:40px;font-weight:700;line-height:1;padding:19px 40px 20px}
-#save{left:560px;top:1342px;width:72px;height:90px;overflow:visible}
-#sv0{fill:var(--cream);stroke:var(--pink);stroke-width:8;stroke-linejoin:round}
-#sv1{fill:var(--pink)}
+#recap{left:64px;top:1030px;width:876px;height:314px;background:linear-gradient(120deg,#ffffff,#fff6f1 55%,#fbe6ef);box-shadow:0 26px 60px rgba(50,4,30,.35)}
+#recap .side{left:0;top:0;width:288px;height:314px;background:radial-gradient(circle at 50% 45%,#f9d3e4,#eeb2cf)}
+#pic{position:absolute;left:19px;top:28px;width:250px;height:250px}
+#psh{left:44px;top:266px;width:200px;height:30px;border-radius:50%;background:radial-gradient(closest-side,rgba(74,10,46,.5),transparent)}
+#recap h2{position:absolute;left:338px;top:26px;font-size:79px;line-height:1;color:var(--pink);white-space:nowrap}
+#rl{left:340px;top:126px;width:500px;height:3px;background:var(--pink);transform-origin:0 50%}
+#recap ul{position:absolute;left:340px;top:148px;width:500px;list-style:none;display:grid;grid-template-columns:1.1fr 1.05fr .85fr;gap:14px}
+#recap li{font-size:31px;font-weight:600;line-height:1.14;color:var(--deep)}
+#recap li svg{display:block;width:62px;height:62px;margin-bottom:10px;overflow:visible}
+#recap li path{fill:none;stroke:var(--pink);stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1 2}
+#cta{left:64px;top:1344px;width:876px;font-size:46px;font-weight:700;line-height:1;padding:23px 40px 25px}
+#save{left:866px;top:1362px;width:44px;height:56px;overflow:visible}
+#sv0{fill:none;stroke:var(--cream);stroke-width:8;stroke-linejoin:round}
+#sv1{fill:var(--cream)}
 .c3{position:relative;width:520px;height:520px;transform-style:preserve-3d}
 .c3 *{position:absolute;inset:0;border-radius:50%}
-.c3 img{width:100%;height:100%;backface-visibility:hidden}
+.c3>svg{width:100%;height:100%;backface-visibility:hidden}
 #srays{left:-30px;top:300px;width:1080px;height:1080px;overflow:visible}
 .or{fill:none;stroke:var(--pink);stroke-width:2.5;opacity:.55;stroke-dasharray:1 2}
 #orb circle{fill:var(--pink)}
 #shd{left:270px;top:1085px;width:480px;height:70px;border-radius:50%;background:radial-gradient(closest-side,rgba(74,10,46,.45),transparent)}
 #stt,#stn{color:var(--pink)}
-.c3 .gl{background:linear-gradient(115deg,transparent 42%,rgba(255,255,255,.7) 50%,transparent 58%);background-size:300% 100%;backface-visibility:hidden}
+.c3 .gl{background:linear-gradient(115deg,transparent 42%,rgba(255,255,255,.5) 50%,transparent 58%);background-size:300% 100%;backface-visibility:hidden}
 #stt{left:64px;top:290px;font-size:170px;line-height:1;white-space:nowrap}
 #stage3{left:250px;top:580px;width:520px;height:520px;perspective:1500px}
 #stn{left:64px;top:1230px;width:876px;text-align:center;font-size:112px;line-height:1;white-space:nowrap}
-.mini{position:absolute;left:0;top:0;transform:scale(.48);transform-origin:0 0;perspective:1500px}
+.mini{position:absolute;left:0;top:0;transform:scale(.481);transform-origin:0 0;perspective:1500px}
 .boom{width:270px;height:270px}
 .boom svg{position:absolute;inset:0;overflow:visible}
 .boom span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:"Instrument Serif",serif;font-style:italic;font-size:104px;line-height:1;padding-bottom:14px;color:var(--cream)}
@@ -116,7 +119,7 @@ html,body{width:1080px;height:1920px;background:transparent;overflow:hidden}
   <div class="abs tag strip cream" id="co2" style="top:1010px"><span>Puff sekali</span></div>
   <div class="abs tag strip pink" id="cAf" style="top:264px"><span>Selepas</span></div>
   <div class="abs tag strip cream" id="cBe" style="left:auto;right:140px;top:264px"><span>Sebelum</span></div>
-  <div class="abs cream" id="recap"><div id="pic"><div class="mini"><div class="c3" id="c3b"></div></div></div><div><h2 class="serif">Cushion SKINTIFIC</h2><ul id="list"></ul></div></div>
+  <div class="abs" id="recap"><div class="abs side"></div><div class="abs" id="psh"></div><div id="pic"><div class="mini"><div class="c3" id="c3b"></div></div></div><h2 class="serif">Cushion SKINTIFIC</h2><div class="abs" id="rl"></div><ul id="list"></ul></div>
   <div class="abs strip pink" id="cta"><span>Nak cuba? Save dulu</span></div>
   <svg class="abs" id="save" viewBox="0 0 80 100"><path id="sv0" d="M12 8 H68 V90 L40 68 L12 90 Z"/><path id="sv1" d="M12 8 H68 V90 L40 68 L12 90 Z"/></svg>
   <div id="stars"></div>
@@ -217,12 +220,20 @@ strip("#cBe",17.02,19.7);strip("#cAf",17.45,19.7);
 // --- intro
 
 // --- senarai akhir
-$("#list").innerHTML=["Cermin & puff sekali","Tap-tap je, terus rata","Nampak sekata"].map((t,i)=>`<li id="l${i}"><svg viewBox="0 0 34 34"><path id="c${i}" d="M5 18 L13 27 L29 7" pathLength="1"/></svg>${t}</li>`).join("");
-tl.fromTo("#recap",{clipPath:"inset(100% 0% 0% 0%)"},{clipPath:"inset(0% 0% 0% 0%)",duration:.5,ease:IN},27);
-tl.fromTo("#pic",{scale:.3,rotation:-60},{scale:1,rotation:0,duration:.6,ease:"back.out(1.5)"},27.1);
-tl.fromTo("#recap h2",{y:60},{y:0,duration:.5,ease:IN},27.1);
+$("#list").innerHTML=[
+ ["Cermin &<br>puff sekali","M10 21 a20 18 0 1 1 40 0 a20 18 0 1 1 -40 0 M6 45 H54 M10 45 V50 Q10 57 18 57 H42 Q50 57 50 50 V45 M22 17 L29 10"],
+ ["Tap-tap je,<br>terus rata","M6 30 a24 24 0 1 1 48 0 a24 24 0 1 1 -48 0 M8 22 H52 M8 38 H52"],
+ ["Nampak<br>sekata","M26 8 C28 24 34 30 50 32 C34 34 28 40 26 56 C24 40 18 34 2 32 C18 30 24 24 26 8Z M50 4 V16 M44 10 H56"]
+].map((q,i)=>`<li id="l${i}"><svg viewBox="0 0 60 60"><path id="c${i}" d="${q[1]}" pathLength="1"/></svg>${q[0]}</li>`).join("");
+tl.set("#recap",{autoAlpha:0},0);tl.set("#recap",{autoAlpha:1},27);
+tl.fromTo("#recap",{clipPath:"inset(100% -70px -100px -70px)",y:60},{clipPath:"inset(-70px -70px -100px -70px)",y:0,duration:.6,ease:IN},27);
+tl.fromTo("#recap .side",{scaleX:0,transformOrigin:"0 50%"},{scaleX:1,duration:.55,ease:IN},27.05);
+tl.fromTo("#rl",{scaleX:0},{scaleX:1,duration:.6,ease:IN},27.4);
+tl.fromTo("#psh",{autoAlpha:0},{autoAlpha:1,duration:.4},27.4);
+tl.fromTo("#pic",{scale:.4,y:-60},{scale:1,y:0,duration:.7,ease:"back.out(1.3)"},27.1);
+tl.fromTo("#recap h2",{clipPath:clip0,x:-24},{clipPath:"inset(-10% -5% -20% 0%)",x:0,duration:.55,ease:IN},27.2);
 [0,1,2].forEach(l=>{const t=27.6+l*.3;
-  tl.fromTo("#l"+l,{autoAlpha:0,x:-20},{autoAlpha:1,x:0,duration:.25,ease:"power3.out"},t);draw("#c"+l,t+.06,.25);});
+  tl.fromTo("#l"+l,{autoAlpha:0,y:24},{autoAlpha:1,y:0,duration:.4,ease:"power3.out"},t);draw("#c"+l,t+.06,.55);});
 strip("#cta",29,0);
 tl.fromTo("#save",{scale:0,transformOrigin:"50% 50%"},{scale:1,duration:.3,ease:"back.out(2)"},29.2);
 tl.fromTo("#sv1",{clipPath:"inset(100% 0% 0% 0%)"},{clipPath:"inset(0% 0% 0% 0%)",duration:.35,ease:"power2.inOut"},29.5);
@@ -232,8 +243,16 @@ tl.set({}, {}, 32);
 tl.shiftChildren(2,true,3.9);
 strip("#intro .a",4.12,5.85);strip("#intro .b",4.24,5.85);
 // --- compact 3D (cakera berlapis)
-["#c3a","#c3b"].forEach(id=>{let h="";for(let z=-42;z<=42;z+=4)h+=`<div style="transform:translateZ(${z}px);background:${Math.abs(z)<4?"#5e0836":"#b3136b"}"></div>`;
-  $(id).innerHTML=h+'<div style="transform:translateZ(-44px) rotateY(180deg);background:radial-gradient(circle at 35% 30%,#d6398d,#a90f63 60%,#8a0b50)"></div><img src="assets/compact.png" alt="" style="transform:translateZ(44px)"><div class="gl" style="transform:translateZ(45px)"></div>';});
+const LID=u=>`<svg viewBox="0 0 520 520" style="transform:translateZ(44px)"><defs>
+ <radialGradient id="g1${u}" cx=".36" cy=".26" r=".95"><stop offset="0" stop-color="#e0358f"/><stop offset=".45" stop-color="#bd1470"/><stop offset="1" stop-color="#8d0a50"/></radialGradient>
+ <linearGradient id="g2${u}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffc4e0"/><stop offset=".35" stop-color="#c9207b"/><stop offset=".7" stop-color="#7a0845"/><stop offset="1" stop-color="#f07fb8"/></linearGradient>
+ <linearGradient id="g3${u}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".42"/><stop offset="1" stop-color="#fff" stop-opacity=".03"/></linearGradient>
+ <linearGradient id="g4${u}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#ece6ec"/><stop offset="1" stop-color="#c9bcc8"/></linearGradient></defs>
+ <circle cx="260" cy="260" r="260" fill="url(#g2${u})"/><circle cx="260" cy="260" r="248" fill="url(#g1${u})"/>
+ <path d="M40 232 A222 222 0 0 1 480 232 C400 182 150 168 40 232Z" fill="url(#g3${u})"/>
+ <g font-family="Figtree" font-weight="600" font-size="86" text-anchor="middle"><text x="262" y="364" textLength="418" fill="#5e0836" opacity=".6">SKINTIFIC</text><text x="260" y="360" textLength="418" fill="url(#g4${u})">SKINTIFIC</text></g></svg>`;
+["#c3a","#c3b"].forEach((id,n)=>{let h="";for(let z=-42;z<=42;z+=3)h+=`<div style="transform:translateZ(${z}px);background:${z>-6&&z<3?"#f3a9cd":z>=3?"linear-gradient(100deg,#c71c79,#8d0a50)":"linear-gradient(100deg,#a90f63,#720741)"}"></div>`;
+  $(id).innerHTML=h+'<div style="transform:translateZ(-44px) rotateY(180deg);background:radial-gradient(circle at 35% 28%,#e0358f,#bd1470 45%,#8d0a50)"></div>'+LID(n)+'<div class="gl" style="transform:translateZ(45px)"></div>';});
 tl.fromTo("#stc",{yPercent:101},{yPercent:0,duration:.2,ease:"power3.out"},1.7);
 tl.fromTo("#stp",{yPercent:101},{yPercent:0,duration:.2,ease:"power3.out"},1.77);
 [0,1,2].forEach(k=>draw("#or"+k,2.1+k*.12,.7));
@@ -264,8 +283,8 @@ tl.fromTo("#mtp",{scaleX:0},{scaleX:1,duration:5,ease:"none"},22);
   tl.fromTo(".cr",{scale:1.5},{scale:1,duration:.35,ease:"power3.out",immediateRender:false},21+n);});
 // --- kilau melintas pada label
 document.querySelectorAll("#hook .a,#intro .a,.step .t,#cta").forEach((e,k)=>{const g=document.createElement("em");g.className="sh";e.appendChild(g);});
-const SH=(sel,t)=>tl.fromTo(sel+" .sh",{xPercent:-160},{xPercent:900,duration:.75,ease:"power2.inOut"},t);
-SH("#hook .a",.9);SH("#intro .a",4.75);STEPS.forEach((q,i)=>SH(`#s${i} .t`,q.at+2+(q.end-q.at>1?.75:.3)));SH("#cta",31.6);SH("#cta",32.9);
+const SH=(sel,t,x)=>tl.fromTo(sel+" .sh",{xPercent:-160},{xPercent:x||900,duration:.75,ease:"power2.inOut"},t);
+SH("#hook .a",.9);SH("#intro .a",4.75);STEPS.forEach((q,i)=>SH(`#s${i} .t`,q.at+2+(q.end-q.at>1?.75:.3)));SH("#cta",31.6,1100);SH("#cta",32.9,1100);
 
 window.__timelines=window.__timelines||{};window.__timelines["grwm"]=tl;
 })();
