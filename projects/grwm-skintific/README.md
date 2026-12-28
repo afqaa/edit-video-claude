@@ -12,7 +12,7 @@
 ```
 
 Tukar teks langkah dalam `STEPS` (`hyperframes/index.html`). Garis safe zone: `--props='{"guides":true}'`.
-Safe zone yang digunakan: x 64-940, y 250-1440.
+Safe zone yang digunakan: x 64-940, y 250-1440 (board akhir sampai y 1520).
 Muzik dijana oleh `music.py` (tiada sampel). SFX daripada repo `ai-vlog-editor`. Font: Bodoni Moda dan Figtree (SIL OFL). Klip dan video siap tidak disimpan dalam git.
 
 

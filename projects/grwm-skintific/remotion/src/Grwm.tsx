@@ -19,9 +19,8 @@ const SHOTS: Shot[] = [
   {at: 17, dur: 2, src: '4780', from: 14.9, rate: 1.2, z: [1.0, 1.1], o: '60% 30%'},
   // (19-22: Compare)
   // Look penuh, 1 saat setiap satu
-  {at: 22, dur: 1, src: '4784', from: 5.4, rate: 1.5, z: [1.35, 1.4], o: '66% 33%'},
-  {at: 23, dur: 0.5, src: '4785', from: 3.4, rate: 1.5, z: [1.4, 1.45], o: '66% 32%'},
-  {at: 23.5, dur: 0.5, src: '4785', from: 18.2, rate: 1, z: [1.3, 1.36], o: '60% 32%'},
+  {at: 22, dur: 1.2, src: '4785', from: 3.0, rate: 1.3, z: [1.4, 1.46], o: '66% 32%'},
+  {at: 23.2, dur: 0.8, src: '4785', from: 18.0, rate: 1, z: [1.3, 1.36], o: '60% 32%'},
   {at: 24, dur: 1, src: '4786', from: 7.2, rate: 1.5, z: [1.4, 1.45], o: '80% 18%'},
   {at: 25, dur: 0.5, src: '4787', from: 4.0, rate: 1.4, z: [1.15, 1.2], o: '70% 18%'},
   {at: 25.5, dur: 0.5, src: '4787', from: 11.5, rate: 1, z: [1.3, 1.35], o: '70% 20%'},
@@ -89,7 +88,7 @@ const SFX: [number, string, number][] = [
   ...[2, 4, 22, 27].map((c): [number, string, number] => [c - 0.35, 'whoosh', 0.35]),
   [2.35, 'whoosh', 0.2], [2.8, 'chime', 0.35], [3.1, 'sparkle', 0.25], [5, 'shutter', 0.2],
   [6.32, 'sparkle', 0.15], [7.8, 'ding', 0.15], [8.3, 'ding', 0.15],
-  [17.08, 'ding', 0.22], [17.3, 'sparkle', 0.3], [19.2, 'whoosh', 0.25], [20.5, 'whoosh', 0.2], [23.5, 'sparkle', 0.2],
+  [17.08, 'ding', 0.22], [17.3, 'sparkle', 0.3], [19.2, 'whoosh', 0.25], [20.5, 'whoosh', 0.2], [23.5, "sparkle", 0.2],
   [27.25, 'chime', 0.35], [29, 'whoosh', 0.22], [29.3, 'sparkle', 0.22], [31, 'chime', 0.3],
 ];
 

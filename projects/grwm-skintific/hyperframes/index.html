@@ -52,7 +52,7 @@ html,body{width:1080px;height:1920px;background:transparent;overflow:hidden}
 #intro .b{font-size:46px;font-weight:700;line-height:1;padding:20px 34px 22px}
 #lead line{stroke:var(--cream);stroke-width:7;stroke-linecap:round}
 #lead circle{fill:var(--pink);stroke:var(--cream);stroke-width:7}
-#recap{left:64px;top:1030px;width:876px;height:314px;background:linear-gradient(120deg,#ffffff,#fff6f1 55%,#fbe6ef);box-shadow:0 26px 60px rgba(50,4,30,.35)}
+#recap{left:64px;top:1110px;width:876px;height:314px;background:linear-gradient(120deg,#ffffff,#fff6f1 55%,#fbe6ef);box-shadow:0 26px 60px rgba(50,4,30,.35)}
 #recap .side{left:0;top:0;width:288px;height:314px;background:radial-gradient(circle at 50% 45%,#f9d3e4,#eeb2cf)}
 #pic{position:absolute;left:19px;top:28px;width:250px;height:250px}
 #psh{left:44px;top:266px;width:200px;height:30px;border-radius:50%;background:radial-gradient(closest-side,rgba(74,10,46,.5),transparent)}
@@ -62,8 +62,8 @@ html,body{width:1080px;height:1920px;background:transparent;overflow:hidden}
 #recap li{font-size:31px;font-weight:600;line-height:1.14;color:var(--deep)}
 #recap li svg{display:block;width:62px;height:62px;margin-bottom:10px;overflow:visible}
 #recap li path{fill:none;stroke:var(--pink);stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1 2}
-#cta{left:64px;top:1344px;width:876px;font-size:46px;font-weight:700;line-height:1;padding:23px 40px 25px}
-#save{left:866px;top:1362px;width:44px;height:56px;overflow:visible}
+#cta{left:64px;top:1424px;width:876px;font-size:46px;font-weight:700;line-height:1;padding:23px 40px 25px}
+#save{left:866px;top:1442px;width:44px;height:56px;overflow:visible}
 #sv0{fill:none;stroke:var(--cream);stroke-width:8;stroke-linejoin:round}
 #sv1{fill:var(--cream)}
 .c3{position:relative;width:520px;height:520px;transform-style:preserve-3d}
@@ -186,7 +186,7 @@ const STEPS=[
  {at:9,end:15,t:"Tepuk, ratakan",d:"Tap-tap je, rata satu muka",soft:1},
  {at:15,end:17,t:"Base siap!",d:"Kulit terus nampak sekata",soft:1},
  {at:17,end:20,t:"Cushion je",d:"Nampak tak beza dia?",soft:1},
- {at:20,end:21,t:"Lip liner"},{at:21,end:22,t:"Lip gloss",soft:1},{at:22,end:23,t:"Bawah mata",soft:1},
+ {at:20,end:22,t:"Lip gloss"},{at:22,end:23,t:"Bawah mata",soft:1},
  {at:23,end:24,t:"Bulu mata",soft:1},{at:24,end:25,t:"Mascara",soft:1}];
 $("#steps").innerHTML=STEPS.map((s,i)=>`<div class="abs step" id="s${i}"><div class="strip pink t serif"><span>${s.t}</span></div>${s.d?`<div class="strip cream d"><span>${s.d}</span></div>`:""}</div>`).join("");
 const CUTS=[[20,"Siapkan look"],[25,"Hasilnya"]];
@@ -318,14 +318,15 @@ draw("#mf",11.15,.5);tl.fromTo(".mt",{autoAlpha:0},{autoAlpha:1,duration:.3},11.
 [11.7,13.15,13.45,13.75].forEach((t,k)=>tl.fromTo("#zones circle:nth-child("+[1,2,3,4][k]+")",{scale:0,transformOrigin:"50% 50%"},{scale:1,duration:.4,ease:"back.out(1.8)"},t));
 tl.to("#map",{clipPath:"inset(100% 0% 0% 0%)",duration:.2,ease:OUT},16.75);
 // --- montaj: bingkai halus, nombor dan garis masa
-$("#mont").innerHTML=`<div class="abs" id="mfr"></div>${["tl","tr","bl","br"].map(c=>`<div class="abs cr ${c}"></div>`).join("")}<div class="abs" id="mix">${[1,2,3,4,5].map(n=>`<span class="serif" id="mn${n}">${n}</span>`).join("")}</div><div class="abs" id="mtr"><b id="mtp"></b></div>`;
+$("#mont").innerHTML=`<div class="abs" id="mfr"></div>${["tl","tr","bl","br"].map(c=>`<div class="abs cr ${c}"></div>`).join("")}<div class="abs" id="mix">${[1,2,3,4].map(n=>`<span class="serif" id="mn${n}">${n}</span>`).join("")}</div><div class="abs" id="mtr"><b id="mtp"></b></div>`;
 tl.set("#mont",{autoAlpha:0},0);tl.set("#mont",{autoAlpha:1},22);tl.set("#mont",{autoAlpha:0},27);
 tl.fromTo("#mfr",{clipPath:"inset(0% 100% 0% 0%)"},{clipPath:"inset(0% 0% 0% 0%)",duration:.6,ease:"power3.inOut"},22.4);
 tl.fromTo("#mtp",{scaleX:0},{scaleX:1,duration:5,ease:"none"},22);
-[1,2,3,4,5].forEach(n=>{const t=21+n+(n===1?.45:0);
+const MT=[0,22,24,25,26,27];
+[1,2,3,4].forEach(n=>{const t=MT[n]+(n===1?.45:0);
   tl.fromTo("#mn"+n,{yPercent:110},{yPercent:0,duration:.35,ease:IN},t);
-  if(n<5)tl.to("#mn"+n,{yPercent:-110,duration:.2,ease:OUT},21+n+.85);
-  tl.fromTo(".cr",{scale:1.5},{scale:1,duration:.35,ease:"power3.out",immediateRender:false},21+n);});
+  if(n<4)tl.to("#mn"+n,{yPercent:-110,duration:.2,ease:OUT},MT[n+1]-.15);
+  tl.fromTo(".cr",{scale:1.5},{scale:1,duration:.35,ease:"power3.out",immediateRender:false},MT[n]);});
 // --- kilau melintas pada label
 document.querySelectorAll("#hook .a,#intro .a,.step .t,#cta").forEach((e,k)=>{const g=document.createElement("em");g.className="sh";e.appendChild(g);});
 const SH=(sel,t,x)=>tl.fromTo(sel+" .sh",{xPercent:-160},{xPercent:x||900,duration:.75,ease:"power2.inOut"},t);

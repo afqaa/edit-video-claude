@@ -21,7 +21,7 @@ html,body{width:1080px;height:1920px;background:transparent;overflow:hidden}
 (function(){
 const q=s=>document.querySelector(s),tl=gsap.timeline({paused:true});
 // 2-9s: latar digelapkan dan teks emas di belakang kepala
-const Z=[150,430,710];
+const Z=[210,490,770];
 q("#z").innerHTML=Z.map((y,i)=>`<div class="abs row m ${i%2?"o":""}" id="z${i}" style="top:${y}px">${(i%2?"Cushion ":"SKINTIFIC ").repeat(6)}</div>`).join("");
 gsap.set("#z,#dim",{autoAlpha:0});tl.set("#z",{autoAlpha:1},2);tl.to("#dim",{autoAlpha:1,duration:.7,ease:"power2.out"},2.1);
 Z.forEach((y,i)=>{const s=i%2?1:-1;
