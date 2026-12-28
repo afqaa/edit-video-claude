@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ms"><head><meta charset="utf-8"><meta name="viewport" content="width=1080, height=1920"><title>Lapisan belakang orang</title>
+<script src="assets/gsap.min.js"></script>
+<style>
+@font-face{font-family:"Instrument Serif";src:url(assets/instrument-serif-latin-400-normal.woff2) format("woff2");font-style:normal}
+@font-face{font-family:"Instrument Serif";src:url(assets/instrument-serif-latin-400-italic.woff2) format("woff2");font-style:italic}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;background:transparent;overflow:hidden}
+#root{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:"Instrument Serif",serif}
+.abs{position:absolute}
+#burst{inset:0;background:#a90f63}
+#rays{left:-760px;top:-400px;width:2600px;height:2600px;border-radius:50%;background:repeating-conic-gradient(#c21a78 0 10deg,#a90f63 10deg 20deg)}
+.row{left:0;white-space:nowrap;line-height:1}
+.b{font-size:250px;color:#fff6f1}
+.m{font-size:270px;color:#fff6f1}
+.m.o{color:transparent;-webkit-text-stroke:4px #fff6f1;font-style:italic}
+</style></head><body>
+<div id="root" data-composition-id="behind" data-width="1080" data-height="1920" data-start="0" data-duration="9">
+ <div class="abs" id="burst"><div class="abs" id="rays"></div></div>
+ <div id="a"></div><div id="z"></div>
+</div>
+<script>
+(function(){
+const q=s=>document.querySelector(s),tl=gsap.timeline({paused:true});
+// 0-1.2s: latar freeze-frame. 2-9s: teks gergasi di belakang kepala
+const A=[-20,300,620,940,1260,1580];
+q("#a").innerHTML=A.map((y,i)=>`<div class="abs row b" id="a${i}" style="top:${y}px;opacity:.95">${"Base siap! ".repeat(5)}</div>`).join("");
+A.forEach((y,i)=>tl.fromTo("#a"+i,{x:i%2?-900:-100},{x:i%2?-300:-700,duration:1.6,ease:"none"},0));
+tl.fromTo("#rays",{rotation:0},{rotation:40,duration:1.6,ease:"none"},0);
+tl.set("#burst,#a",{autoAlpha:0},1.6);
+const Z=[70,330,590,850];
+q("#z").innerHTML=Z.map((y,i)=>`<div class="abs row m ${i%2?"o":""}" id="z${i}" style="top:${y}px">${(i%2?"Cushion ":"SKINTIFIC ").repeat(6)}</div>`).join("");
+tl.set("#z",{autoAlpha:0},0);tl.set("#z",{autoAlpha:1},2);
+Z.forEach((y,i)=>{const s=i%2?1:-1;
+ tl.fromTo("#z"+i,{x:i%2?-2600:900},{x:i%2?-1500:-200,duration:.9,ease:"expo.out"},2.15+i*.08);
+ tl.to("#z"+i,{x:`+=${s*1000}`,duration:6,ease:"none"},3.05+i*.08);});
+tl.set({}, {}, 9);
+window.__timelines=window.__timelines||{};window.__timelines["behind"]=tl;
+})();
+</script></body></html>

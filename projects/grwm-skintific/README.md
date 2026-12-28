@@ -1,4 +1,4 @@
-# Promo cushion SKINTIFIC (32s, 1080x1920, 30fps)
+# Promo cushion SKINTIFIC (34s, 1080x1920, 30fps)
 
 - `prep.sh <folder klip asal>`: flip, cerahkan, tukar ke 1080x1920 (hasil di `remotion/public/clips`)
 - `hyperframes/index.html`: motion graphics (teks, panel transisi, progress, kilauan) dengan latar lutsinar
@@ -17,3 +17,7 @@ Muzik dan SFX daripada repo `ai-vlog-editor` (dijana untuk projek itu). Klip dan
 
 `hyperframes/assets/compact.png` (gambar compact untuk kad akhir) tidak disimpan dalam git. Hasilkan semula dari klip 4759:
 `ffmpeg -ss 0.8 -i remotion/public/clips/4759.mp4 -frames:v 1 -vf crop=440:440:524:944 hyperframes/assets/compact.png`
+
+Lapisan tambahan (sebelum render Remotion):
+- `hyperframes-behind/`: latar freeze-frame dan teks di belakang kepala, render ke `remotion/public/behind.webm`
+- `matte.py`: cutout orang guna Robust Video Matting (`pip install onnxruntime scipy pillow numpy`, model `rvm_mobilenetv3_fp32.onnx`)
