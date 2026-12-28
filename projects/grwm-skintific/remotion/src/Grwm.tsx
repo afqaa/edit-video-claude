@@ -63,14 +63,14 @@ const Half: React.FC<{src: string; from: number; rate: number; top: number; y: n
   return (
     <div style={{position: 'absolute', top, left: 0, width: 1080, height: 956, overflow: 'hidden'}}>
       <OffthreadVideo muted src={clip(src)} trimBefore={Math.round(from * 30)} playbackRate={rate}
-        style={{position: 'absolute', left: 0, top: y, width: 1080, height: 1920, transformOrigin: '55% 25%', transform: `scale(${interpolate(f, [0, 60], [1.0, 1.04]) + (f < hit ? 0 : interpolate(f, [hit, hit + 9], [0.08, 0.03], {extrapolateRight: 'clamp', easing: Easing.out(Easing.cubic)}))})`}} />
+        style={{position: 'absolute', left: 0, top: y, width: 1080, height: 1920, transformOrigin: '55% 0%', transform: `scale(${interpolate(f, [0, 60], [1.16, 1.2]) + (f < hit ? 0 : interpolate(f, [hit, hit + 9], [0.08, 0.03], {extrapolateRight: 'clamp', easing: Easing.out(Easing.cubic)}))})`}} />
     </div>
   );
 };
 
 const SFX: [number, string, number][] = [
-  [0, 'shutter', 0.55], [1, 'ding', 0.4], [2, 'whoosh', 0.45], [2.1, 'pop', 0.5], [3, 'shutter', 0.35],
-  ...[4, 14, 23, 36].map((c): [number, string, number] => [c - 0.3, 'whoosh', 0.55]),
+  [0, 'shutter', 0.55], [1, 'ding', 0.4], [2.32, 'pop', 0.5], [3, 'shutter', 0.35],
+  ...[2, 14, 23, 36].map((c): [number, string, number] => [c - 0.3, 'whoosh', 0.55]),
   ...[4.32, 7, 9, 12, 14.32, 18, 23.32, 27, 31].map((t): [number, string, number] => [t, 'pop', 0.5]),
   [4.4, 'spray', 0.25], [12.3, 'sparkle', 0.4], [12.6, 'ding', 0.4], [22, 'sparkle', 0.35], [30.2, 'sparkle', 0.3], [35.1, 'sparkle', 0.3],
   [36.25, 'chime', 0.45], [38, 'tape', 0.3],

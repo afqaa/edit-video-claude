@@ -64,7 +64,7 @@ html,body{width:1080px;height:1920px;background:transparent;overflow:hidden}
 <body>
 <div id="root" data-composition-id="grwm" data-width="1080" data-height="1920" data-start="0" data-duration="44">
   <div class="abs tag strip cream" id="before" style="top:264px"><span>Sebelum</span></div>
-  <div class="abs tag strip pink" id="after" style="top:1352px"><span>Lepas cushion</span></div>
+  <div class="abs tag strip pink" id="after" style="top:1352px"><span>Selepas</span></div>
   <div class="abs" id="hook">
     <div class="strip pink a serif"><span>Tengok <b>beza<svg viewBox="0 0 250 40"><path id="ul" d="M6 26 C60 8 120 34 244 12 C180 18 120 26 60 36" pathLength="1"/></svg></b> dia!</span></div>
   </div>
@@ -96,7 +96,7 @@ const STEPS=[
  {at:31,end:36,t:"Mascara",d:"Sapu ke atas, ikut lentik",k:5,soft:1}];
 $("#steps").innerHTML=STEPS.map((s,i)=>`<div class="abs step" id="s${i}"><div class="strip pink t serif"><span>${s.t}</span></div>${s.d?`<div class="strip cream d"><span>${s.d}</span></div>`:""}</div>`).join("")
  +`<div class="abs ticks" id="ticks">${[0,1,2,3,4,5].map(i=>`<i><b id="k${i}"></b></i>`).join("")}</div>`;
-const CUTS=[[4,"Ni rahsianya"],[14,"Bibir"],[23,"Mata"],[36,"Hasilnya"]];
+const CUTS=[[2,"Ni rahsianya"],[14,"Bibir"],[23,"Mata"],[36,"Hasilnya"]];
 $("#wipes").innerHTML=CUTS.map((c,i)=>`<div class="abs panel" id="wc${i}" style="background:var(--lilac)"></div><div class="abs panel" id="wp${i}" style="background:var(--pink)"><div class="abs num serif" id="n${i}" style="font-size:170px"><i>${c[1]}</i></div></div>`).join("");
 // kilauan: masa, x, y, saiz
 const ST=[[12.3,480,300,96],[12.42,360,440,60],[12.54,900,620,52],[22.05,470,560,90],[22.17,890,640,56],[30.15,460,330,80],[30.27,360,440,50],[35.15,330,380,80],[36.45,280,300,110],[36.6,200,440,64],[36.75,890,330,72]];
@@ -157,7 +157,7 @@ CNT.forEach(([t,e],i)=>{
   tl.fromTo("#q"+i,{scale:.4,rotation:-10,autoAlpha:0,transformOrigin:"0 50%"},{scale:1,rotation:0,autoAlpha:1,duration:.25,ease:"back.out(1.8)"},t);
   tl.set("#q"+i,{autoAlpha:0},e);});
 // --- intro
-strip("#intro .a",2.02,3.75);strip("#intro .b",2.2,3.75);
+strip("#intro .a",2.3,3.85);strip("#intro .b",2.42,3.85);
 // --- senarai akhir
 $("#list").innerHTML=["Cushion","Bawah mata","Lip liner","Bulu mata","Lip gloss","Mascara"].map((t,i)=>`<li id="l${i}"><svg viewBox="0 0 34 34"><path id="c${i}" d="M5 18 L13 27 L29 7" pathLength="1"/></svg>${t}</li>`).join("");
 tl.fromTo("#recap",{clipPath:"inset(100% 0% 0% 0%)"},{clipPath:"inset(0% 0% 0% 0%)",duration:.5,ease:IN},38);
