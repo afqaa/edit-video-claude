@@ -1,4 +1,4 @@
-# GRWM makeup natural (20s, 1080x1920, 30fps)
+# GRWM makeup natural (44s, 1080x1920, 30fps)
 
 - `prep.sh <folder klip asal>`: flip, cerahkan, tukar ke 1080x1920 (hasil di `remotion/public/clips`)
 - `hyperframes/index.html`: motion graphics (teks, panel transisi, progress, kilauan) dengan latar lutsinar

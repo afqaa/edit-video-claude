@@ -4,23 +4,41 @@ import {AbsoluteFill, Audio, Easing, interpolate, OffthreadVideo, Sequence, stat
 // at/dur dalam saat video siap; from = saat dalam klip asal; o = titik zoom (%)
 type Shot = {at: number; dur: number; src: string; from: number; rate: number; z?: [number, number]; o?: string};
 const SHOTS: Shot[] = [
-  // Cushion (fokus utama)
-  {at: 2, dur: 2.5, src: '4777', from: 0.9, rate: 1.3, z: [1.0, 1.05]},
-  {at: 4.5, dur: 1.5, src: '4780', from: 0.7, rate: 1.6},
-  {at: 6, dur: 1, src: '4780', from: 5.0, rate: 1.5, z: [1.22, 1.26], o: '60% 28%'},
-  {at: 7, dur: 1, src: '4780', from: 9.0, rate: 1.5},
-  {at: 8, dur: 2, src: '4780', from: 14.9, rate: 1.2, z: [1.0, 1.1], o: '60% 30%'},
-  // Montaj pantas, 1 saat setiap langkah
-  {at: 10, dur: 1, src: '4784', from: 5.4, rate: 1.5, z: [1.35, 1.4], o: '66% 33%'},
-  {at: 11, dur: 0.5, src: '4785', from: 3.4, rate: 1.5, z: [1.4, 1.45], o: '66% 32%'},
-  {at: 11.5, dur: 0.5, src: '4785', from: 18.2, rate: 1, z: [1.3, 1.36], o: '60% 32%'},
-  {at: 12, dur: 1, src: '4786', from: 7.2, rate: 1.5, z: [1.4, 1.45], o: '80% 18%'},
-  {at: 13, dur: 0.5, src: '4787', from: 4.0, rate: 1.4, z: [1.15, 1.2], o: '70% 18%'},
-  {at: 13.5, dur: 0.5, src: '4787', from: 11.5, rate: 1, z: [1.3, 1.35], o: '70% 20%'},
-  {at: 14, dur: 1, src: '4788', from: 9.0, rate: 1.5, z: [1.4, 1.45], o: '70% 8%'},
+  // Intro cermin
+  {at: 2, dur: 1, src: '4758', from: 1.2, rate: 1, z: [1.08, 1.0]},
+  {at: 3, dur: 1, src: '4759', from: 1.0, rate: 1, z: [1.0, 1.05]},
+  // 1 Cushion (fokus utama)
+  {at: 4, dur: 3, src: '4777', from: 0.9, rate: 1.3, z: [1.0, 1.06]},
+  {at: 7, dur: 2, src: '4780', from: 0.7, rate: 1.6},
+  {at: 9, dur: 1, src: '4780', from: 5.0, rate: 1.5, z: [1.22, 1.26], o: '60% 28%'},
+  {at: 10, dur: 1, src: '4780', from: 9.0, rate: 1.5},
+  {at: 11, dur: 1, src: '4780', from: 11.6, rate: 1.4, z: [1.15, 1.19], o: '60% 28%'},
+  {at: 12, dur: 2, src: '4780', from: 14.9, rate: 1.2, z: [1.0, 1.1], o: '60% 30%'},
+  // 2 Lip liner
+  {at: 14, dur: 2, src: '4784', from: 0.9, rate: 1.4},
+  {at: 16, dur: 1, src: '4784', from: 5.4, rate: 1.4, z: [1.4, 1.45], o: '66% 33%'},
+  {at: 17, dur: 1, src: '4784', from: 9.2, rate: 1.3, z: [1.4, 1.45], o: '66% 33%'},
+  // 3 Lip gloss
+  {at: 18, dur: 1.5, src: '4785', from: 0.6, rate: 1.5},
+  {at: 19.5, dur: 1.5, src: '4785', from: 3.2, rate: 1.4, z: [1.4, 1.45], o: '66% 32%'},
+  {at: 21, dur: 1, src: '4785', from: 13.0, rate: 1.3},
+  {at: 22, dur: 1, src: '4785', from: 18.2, rate: 1, z: [1.3, 1.36], o: '60% 32%'},
+  // 4 Bawah mata
+  {at: 23, dur: 2, src: '4786', from: 0.4, rate: 1.5},
+  {at: 25, dur: 1, src: '4786', from: 7.2, rate: 1.3, z: [1.4, 1.45], o: '80% 18%'},
+  {at: 26, dur: 1, src: '4786', from: 12.4, rate: 1, z: [1.12, 1.16], o: '65% 25%'},
+  // 5 Bulu mata
+  {at: 27, dur: 2, src: '4787', from: 3.3, rate: 1.4},
+  {at: 29, dur: 1, src: '4787', from: 9.4, rate: 1.3, z: [1.25, 1.3], o: '70% 18%'},
+  {at: 30, dur: 1, src: '4787', from: 11.5, rate: 1, z: [1.3, 1.35], o: '70% 20%'},
+  // 6 Mascara
+  {at: 31, dur: 1, src: '4788', from: 0.1, rate: 1.4},
+  {at: 32, dur: 2, src: '4788', from: 2.2, rate: 1.4, z: [1.15, 1.2], o: '70% 8%'},
+  {at: 34, dur: 1, src: '4788', from: 9.0, rate: 1.5, z: [1.4, 1.45], o: '70% 8%'},
+  {at: 35, dur: 1, src: '4788', from: 14.0, rate: 1, z: [1.1, 1.14], o: '50% 25%'},
   // Hasil
-  {at: 15, dur: 2, src: '4790', from: 0.2, rate: 1, z: [1.12, 1.0], o: '50% 30%'},
-  {at: 17, dur: 3, src: '4790', from: 4.6, rate: 1, z: [1.0, 1.05], o: '55% 30%'},
+  {at: 36, dur: 4, src: '4790', from: 0.1, rate: 1, z: [1.12, 1.0], o: '50% 30%'},
+  {at: 40, dur: 4, src: '4790', from: 4.1, rate: 1, z: [1.0, 1.05], o: '55% 30%'},
 ];
 
 const clip = (n: string) => staticFile(`clips/${n}.mp4`);
@@ -51,10 +69,12 @@ const Half: React.FC<{src: string; from: number; rate: number; top: number; y: n
 };
 
 const SFX: [number, string, number][] = [
-  [0, 'shutter', 0.55], [1, 'ding', 0.4],
-  ...[2, 10, 15].map((c): [number, string, number] => [c - 0.3, 'whoosh', 0.55]),
-  ...[2.32, 4.5, 6, 7, 10.32, 11, 12, 13, 14].map((t): [number, string, number] => [t, 'pop', 0.5]),
-  [8, 'sparkle', 0.4], [2.4, 'spray', 0.25], [8.6, 'ding', 0.4], [17.2, 'pop', 0.45], [11.5, 'sparkle', 0.3], [15.25, 'chime', 0.45], [16.5, 'pop', 0.5], [16.65, 'ding', 0.35],
+  [0, 'shutter', 0.55], [1, 'ding', 0.4], [2, 'whoosh', 0.45], [2.1, 'pop', 0.5], [3, 'shutter', 0.35],
+  ...[4, 14, 23, 36].map((c): [number, string, number] => [c - 0.3, 'whoosh', 0.55]),
+  ...[4.32, 7, 9, 12, 14.32, 18, 23.32, 27, 31].map((t): [number, string, number] => [t, 'pop', 0.5]),
+  [4.4, 'spray', 0.25], [12.3, 'sparkle', 0.4], [12.6, 'ding', 0.4], [22, 'sparkle', 0.35], [30.2, 'sparkle', 0.3], [35.1, 'sparkle', 0.3],
+  [36.25, 'chime', 0.45], [38, 'tape', 0.3],
+  ...[0, 1, 2, 3, 4, 5].map((k): [number, string, number] => [38.5 + k * 0.25, 'pop', 0.4]), [41, 'ding', 0.45], [41.5, 'pop', 0.4],
 ];
 
 const Guides = () => (
@@ -76,8 +96,8 @@ export const Grwm: React.FC<{guides: boolean}> = ({guides}) => {
       </Sequence>
       <OffthreadVideo muted transparent src={staticFile('overlay.webm')} style={{position: 'absolute', width: 1080, height: 1920}} />
       {guides ? <Guides /> : null}
-      <Audio src={staticFile('upbeat-pop.m4a')} trimBefore={20 * fps}
-        volume={(f) => 0.75 * interpolate(f, [0, 4, durationInFrames - 24, durationInFrames - 2], [0, 1, 1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'})} />
+      <Audio src={staticFile('upbeat-pop.m4a')} trimBefore={18 * fps}
+        volume={(f) => 0.75 * interpolate(f, [0, 4, durationInFrames - 45, durationInFrames - 2], [0, 1, 1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'})} />
       {SFX.map(([t, n, v], i) => (
         <Sequence key={i} from={Math.round(t * fps)}><Audio src={staticFile(`sfx/${n}.wav`)} volume={v} /></Sequence>
       ))}
