@@ -1,4 +1,4 @@
-# GRWM makeup natural (44s, 1080x1920, 30fps)
+# Promo cushion SKINTIFIC (32s, 1080x1920, 30fps)
 
 - `prep.sh <folder klip asal>`: flip, cerahkan, tukar ke 1080x1920 (hasil di `remotion/public/clips`)
 - `hyperframes/index.html`: motion graphics (teks, panel transisi, progress, kilauan) dengan latar lutsinar
@@ -14,3 +14,6 @@
 Tukar teks langkah dalam `STEPS` (`hyperframes/index.html`). Garis safe zone: `--props='{"guides":true}'`.
 Safe zone yang digunakan: x 64-940, y 250-1440.
 Muzik dan SFX daripada repo `ai-vlog-editor` (dijana untuk projek itu). Klip dan video siap tidak disimpan dalam git.
+
+`hyperframes/assets/compact.png` (gambar compact untuk kad akhir) tidak disimpan dalam git. Hasilkan semula dari klip 4759:
+`ffmpeg -ss 0.8 -i remotion/public/clips/4759.mp4 -frames:v 1 -vf crop=440:440:524:944 hyperframes/assets/compact.png`

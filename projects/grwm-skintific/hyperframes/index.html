@@ -49,34 +49,41 @@ html,body{width:1080px;height:1920px;background:transparent;overflow:hidden}
 #intro{left:64px;top:262px}
 #intro .a{font-size:170px;line-height:1;padding:0 34px 18px}
 #intro .b{font-size:46px;font-weight:700;line-height:1;padding:20px 34px 22px}
-#recap{left:64px;top:1010px;width:760px;padding:32px 40px 36px}
-#recap h2{font-size:120px;line-height:.86;font-weight:400;color:var(--pink);margin-bottom:28px}
-#recap ul{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:16px 28px}
+#lead line{stroke:var(--cream);stroke-width:7;stroke-linecap:round}
+#lead circle{fill:var(--pink);stroke:var(--cream);stroke-width:7}
+#recap{left:64px;top:1010px;width:860px;padding:32px 36px;display:flex;align-items:center;gap:34px}
+#pic{width:250px;height:250px;border-radius:50%;flex:none}
+#recap h2{font-size:78px;line-height:1;color:var(--pink);margin-bottom:20px;white-space:nowrap}
+#recap ul{list-style:none;display:grid;gap:14px}
 #recap li{display:flex;align-items:center;gap:14px;font-size:36px;font-weight:600;line-height:1.1}
 #recap li svg{width:34px;height:34px;flex:none}
 #recap li path{fill:none;stroke:var(--pink);stroke-width:5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1 2}
-#cta{left:64px;top:1360px;font-size:40px;font-weight:700;line-height:1;padding:19px 40px 20px}
-#save{left:680px;top:1040px;width:84px;height:105px;overflow:visible}
+#cta{left:64px;top:1328px;font-size:40px;font-weight:700;line-height:1;padding:19px 40px 20px}
+#save{left:560px;top:1342px;width:72px;height:90px;overflow:visible}
 #sv0{fill:var(--cream);stroke:var(--pink);stroke-width:8;stroke-linejoin:round}
 #sv1{fill:var(--pink)}
 </style>
 </head>
 <body>
-<div id="root" data-composition-id="grwm" data-width="1080" data-height="1920" data-start="0" data-duration="44">
+<div id="root" data-composition-id="grwm" data-width="1080" data-height="1920" data-start="0" data-duration="32">
   <div class="abs tag strip cream" id="before" style="top:264px"><span>Sebelum</span></div>
   <div class="abs tag strip pink" id="after" style="top:1352px"><span>Selepas</span></div>
   <div class="abs" id="hook">
     <div class="strip pink a serif"><span>Tengok <b>beza<svg viewBox="0 0 250 40"><path id="ul" d="M6 26 C60 8 120 34 244 12 C180 18 120 26 60 36" pathLength="1"/></svg></b> dia!</span></div>
   </div>
-  <div class="abs" id="intro"><div class="strip pink a serif"><span>GRWM</span></div><div class="strip cream b"><span>bersama cushion SKINTIFIC</span></div></div>
+  <div class="abs" id="intro"><div class="strip pink a serif"><span>Cushion</span></div><div class="strip cream b"><span>SKINTIFIC, base aku hari ni</span></div></div>
   <svg class="abs" id="arrow" viewBox="0 0 200 150" style="left:70px;top:1190px;width:200px;height:150px"><path id="ar1" d="M24 138 C10 70 70 24 168 44" pathLength="1"/><path id="ar2" d="M130 12 L172 45 L128 74" pathLength="1"/></svg>
   <svg class="abs" id="ring" viewBox="-300 -300 600 600" style="left:0;top:0;width:600px;height:600px"><circle id="rc" r="256" pathLength="1"/><g id="rays"></g></svg>
   <div id="taps"></div>
   <div id="steps"></div>
   <div class="abs" id="check"><svg viewBox="0 0 100 100"><path id="ck" d="M25 53 L43 71 L77 32" pathLength="1"/></svg></div>
-  <div id="counts"></div>
-  <div class="abs cream" id="recap"><h2 class="serif"><i>Dah siap!</i></h2><ul id="list"></ul></div>
-  <div class="abs strip pink" id="cta"><span>Save dulu, cuba nanti</span></div>
+  <svg class="abs" id="lead" viewBox="0 0 1080 1920" style="left:0;top:0;width:1080px;height:1920px"><line id="ln1"/><circle id="dt1" r="15"/><line id="ln2"/><circle id="dt2" r="15"/></svg>
+  <div class="abs tag strip cream" id="co1" style="top:790px"><span>Ada cermin</span></div>
+  <div class="abs tag strip cream" id="co2" style="top:1010px"><span>Puff sekali</span></div>
+  <div class="abs tag strip pink" id="cAf" style="top:264px"><span>Selepas</span></div>
+  <div class="abs tag strip cream" id="cBe" style="left:auto;right:140px;top:264px"><span>Sebelum</span></div>
+  <div class="abs cream" id="recap"><img id="pic" src="assets/compact.png" alt=""><div><h2 class="serif">Cushion SKINTIFIC</h2><ul id="list"></ul></div></div>
+  <div class="abs strip pink" id="cta"><span>Nak cuba? Save dulu</span></div>
   <svg class="abs" id="save" viewBox="0 0 80 100"><path id="sv0" d="M12 8 H68 V90 L40 68 L12 90 Z"/><path id="sv1" d="M12 8 H68 V90 L40 68 L12 90 Z"/></svg>
   <div id="stars"></div>
   <div id="wipes"></div>
@@ -86,20 +93,18 @@ html,body{width:1080px;height:1920px;background:transparent;overflow:hidden}
 const $=s=>document.querySelector(s);
 // at/end dalam saat; k = langkah montaj (untuk progress)
 const STEPS=[
- {at:4,end:7,t:"SKINTIFIC",d:"Cushion je untuk base",k:0,from:4,to:14},
- {at:7,end:12,t:"Tepuk, ratakan",d:"Tap-tap je, rata satu muka",soft:1},
- {at:12,end:14,t:"Base siap!",d:"Kulit terus nampak sekata",soft:1},
- {at:14,end:18,t:"Lip liner",d:"Kemaskan garis bibir",k:1},
- {at:18,end:23,t:"Lip gloss",d:"Sapu, kemam, terus kilat",k:2,soft:1},
- {at:23,end:27,t:"Bawah mata",d:"Lukis nipis guna berus kecil",k:3},
- {at:27,end:31,t:"Lentik bulu mata",d:"Kepit, tahan, lepas",k:4,soft:1},
- {at:31,end:36,t:"Mascara",d:"Sapu ke atas, ikut lentik",k:5,soft:1}];
-$("#steps").innerHTML=STEPS.map((s,i)=>`<div class="abs step" id="s${i}"><div class="strip pink t serif"><span>${s.t}</span></div>${s.d?`<div class="strip cream d"><span>${s.d}</span></div>`:""}</div>`).join("")
- +`<div class="abs ticks" id="ticks">${[0,1,2,3,4,5].map(i=>`<i><b id="k${i}"></b></i>`).join("")}</div>`;
-const CUTS=[[2,"Ni rahsianya"],[14,"Bibir"],[23,"Mata"],[36,"Hasilnya"]];
+ {at:4,end:7.5,t:"SKINTIFIC",d:"Cushion je untuk base"},
+ {at:7.5,end:9,t:"Tekan puff",d:"Terus dari dalam compact",soft:1},
+ {at:9,end:15,t:"Tepuk, ratakan",d:"Tap-tap je, rata satu muka",soft:1},
+ {at:15,end:17,t:"Base siap!",d:"Kulit terus nampak sekata",soft:1},
+ {at:17,end:20,t:"Cushion je",d:"Nampak tak beza dia?",soft:1},
+ {at:20,end:21,t:"Lip liner"},{at:21,end:22,t:"Lip gloss",soft:1},{at:22,end:23,t:"Bawah mata",soft:1},
+ {at:23,end:24,t:"Bulu mata",soft:1},{at:24,end:25,t:"Mascara",soft:1}];
+$("#steps").innerHTML=STEPS.map((s,i)=>`<div class="abs step" id="s${i}"><div class="strip pink t serif"><span>${s.t}</span></div>${s.d?`<div class="strip cream d"><span>${s.d}</span></div>`:""}</div>`).join("");
+const CUTS=[[2,"Ni rahsianya"],[20,"Siapkan look"],[25,"Hasilnya"]];
 $("#wipes").innerHTML=CUTS.map((c,i)=>`<div class="abs panel" id="wc${i}" style="background:var(--lilac)"></div><div class="abs panel" id="wp${i}" style="background:var(--pink)"><div class="abs num serif" id="n${i}" style="font-size:170px"><i>${c[1]}</i></div></div>`).join("");
 // kilauan: masa, x, y, saiz
-const ST=[[12.3,480,300,96],[12.42,360,440,60],[12.54,900,620,52],[22.05,470,560,90],[22.17,890,640,56],[30.15,460,330,80],[30.27,360,440,50],[35.15,330,380,80],[36.45,280,300,110],[36.6,200,440,64],[36.75,890,330,72]];
+const ST=[[15.3,480,300,96],[15.42,360,440,60],[15.54,900,620,52],[21.55,470,560,80],[25.45,280,300,110],[25.6,200,440,64],[25.75,890,330,72]];
 $("#stars").innerHTML=ST.map((s,i)=>`<svg class="abs star" id="x${i}" viewBox="0 0 100 100" style="left:${s[1]-s[3]/2}px;top:${s[2]-s[3]/2}px;width:${s[3]}px;height:${s[3]}px"><path d="M50 0 C54 34 66 46 100 50 C66 54 54 66 50 100 C46 66 34 54 0 50 C34 46 46 34 50 0Z"/></svg>`).join("");
 
 const tl=gsap.timeline({paused:true});
@@ -116,11 +121,10 @@ tl.fromTo("#hook",{scale:1.08,transformOrigin:"0 50%"},{scale:1,duration:.35,eas
 tl.fromTo("#after",{scale:1},{scale:1.12,transformOrigin:"0% 50%",duration:.15,yoyo:true,repeat:1,ease:"power2.out"},1);
 tl.set("#before,#after,#hook",{autoAlpha:0},2);
 STEPS.forEach((s,i)=>{
-  const a=s.at+(s.late||(s.soft?0:.3)),b=s.end-([14,23,36].includes(s.end)?.3:.12);
+  const a=s.at+(s.late||(s.soft?0:.3)),b=s.end-([20,25].includes(s.end)?.3:.12);
   strip(`#s${i} .t`,a,b);if(s.d)strip(`#s${i} .d`,a+.14,b);
-  if(s.k!==undefined)tl.fromTo(`#k${s.k}`,{scaleX:0},{scaleX:1,duration:(s.to||s.end)-s.at,ease:"none"},s.at);
+  
 });
-tl.fromTo("#ticks",{autoAlpha:0},{autoAlpha:1,duration:.01},4);tl.set("#ticks",{autoAlpha:0},36);
 CUTS.forEach(([c],i)=>{
   for(const [id,d] of [[`#wc${i}`,0],[`#wp${i}`,.07]]){
     tl.fromTo(id,{yPercent:101},{yPercent:0,duration:.2,ease:"power3.out"},c-.3+d);
@@ -137,38 +141,45 @@ const draw=(id,t,d)=>tl.fromTo(id,{strokeDashoffset:1.05},{strokeDashoffset:0,du
 draw("#ul",.3,.35);draw("#ar1",.75,.3);draw("#ar2",1,.18);
 tl.fromTo("#arrow",{autoAlpha:0},{autoAlpha:1,duration:.01},.75);tl.set("#arrow",{autoAlpha:0},2);
 // --- gelang ikut compact (kedudukan ditrack dari klip: masa, x, y, jejari)
-const TR=[[4.30,707,1046,227],[4.43,707,1033,228],[4.50,709,1021,226],[4.57,703,1026,216],[4.63,687,996,209],[4.70,665,980,203],[4.77,655,987,201],[4.90,663,988,193],[4.97,671,986,194],[5.03,676,1001,190]];
+const TR=[[4.33,707,1046,227],[4.48,707,1033,228],[4.56,709,1021,226],[4.63,703,1026,216],[4.70,687,996,209],[4.78,665,980,203],[4.86,655,987,201],[5.00,663,988,193],[5.08,671,986,194],[5.14,676,1001,190]];
 $("#rays").innerHTML=[-150,-120,-90,-60,-30].map(a=>{const r=a*Math.PI/180;return `<path pathLength="1" d="M${290*Math.cos(r)} ${290*Math.sin(r)} L${340*Math.cos(r)} ${340*Math.sin(r)}"/>`}).join("");
 tl.set("#ring",{x:TR[0][1]-300,y:TR[0][2]-300,scale:TR[0][3]/227,autoAlpha:0},0);
 TR.slice(1).forEach((k,i)=>tl.to("#ring",{x:k[1]-300,y:k[2]-300,scale:k[3]/227,duration:k[0]-TR[i][0],ease:"none"},TR[i][0]));
 tl.set("#ring",{autoAlpha:1},4.34);draw("#rc",4.34,.32);draw("#rays path",4.55,.18);
-tl.to("#ring",{autoAlpha:0,duration:.1},4.96);
+tl.to("#ring",{autoAlpha:0,duration:.1},5.12);
 // --- riak setiap tepukan (kedudukan puff ditrack)
-const TAP=[[7.2,522,415],[7.7,533,471],[9.4,850,610],[9.7,498,508]];
+const TAP=[[9.2,522,415],[9.7,533,471],[11.4,850,610],[11.7,498,508]];
 $("#taps").innerHTML=TAP.map((k,i)=>[0,1].map(j=>`<div class="abs tap" id="t${i}${j}" style="left:${k[1]-150}px;top:${k[2]-150}px"></div>`).join("")).join("");
 TAP.forEach((k,i)=>[0,1].forEach(j=>tl.fromTo(`#t${i}${j}`,{scale:.45,autoAlpha:0},{keyframes:[{autoAlpha:.95,scale:.6,duration:.05},{autoAlpha:0,scale:1.25,duration:.4,ease:"power2.out"}]},k[0]+j*.1)));
 // --- tanda siap
-tl.fromTo("#check",{scale:0,rotation:-30},{scale:1,rotation:0,duration:.35,ease:"back.out(2)"},12.5);draw("#ck",12.65,.3);
-tl.to("#check",{scale:0,duration:.12,ease:OUT},13.6);
+tl.fromTo("#check",{scale:0,rotation:-30},{scale:1,rotation:0,duration:.35,ease:"back.out(2)"},15.5);draw("#ck",15.65,.3);
+tl.to("#check",{scale:0,duration:.12,ease:OUT},16.7);
 // --- kiraan montaj
-const CNT=[[4.3,12],[14.3,18],[18,23],[23.3,27],[27,31],[31,36]];
-$("#counts").innerHTML=CNT.map((_,i)=>`<div class="abs count serif" id="q${i}">${i+1}<small>/6</small></div>`).join("");
-CNT.forEach(([t,e],i)=>{
-  tl.fromTo("#q"+i,{scale:.4,rotation:-10,autoAlpha:0,transformOrigin:"0 50%"},{scale:1,rotation:0,autoAlpha:1,duration:.25,ease:"back.out(1.8)"},t);
-  tl.set("#q"+i,{autoAlpha:0},e);});
+// --- callout ikut compact (titik diambil dari klip)
+const LEAD=[[5.5,625,828,700,1165],[6,680,848,700,1180],[6.67,768,828,792,1175],[7.33,900,838,870,1165]];
+[[1,340,826,5.75],[2,330,1046,6.25]].forEach(([n,x,y,t])=>{
+  const at=k=>({x:k[n*2-1],y:k[n*2]});
+  strip("#co"+n,t,7.38);
+  tl.set("#ln"+n,{attr:{x1:x,y1:y,x2:at(LEAD[0]).x,y2:at(LEAD[0]).y}},0);tl.set("#dt"+n,{attr:{cx:at(LEAD[0]).x,cy:at(LEAD[0]).y}},0);
+  LEAD.slice(1).forEach((k,i)=>{const o={duration:k[0]-LEAD[i][0],ease:"none"};
+    tl.to("#ln"+n,{attr:{x2:at(k).x,y2:at(k).y},...o},LEAD[i][0]);tl.to("#dt"+n,{attr:{cx:at(k).x,cy:at(k).y},...o},LEAD[i][0]);});
+  tl.fromTo(`#ln${n},#dt${n}`,{autoAlpha:0},{autoAlpha:1,duration:.12},t+.15);tl.set(`#ln${n},#dt${n}`,{autoAlpha:0},7.36);
+});
+strip("#cBe",17.02,19.7);strip("#cAf",17.45,19.7);
 // --- intro
 strip("#intro .a",2.3,3.85);strip("#intro .b",2.42,3.85);
 // --- senarai akhir
-$("#list").innerHTML=["Cushion","Bawah mata","Lip liner","Bulu mata","Lip gloss","Mascara"].map((t,i)=>`<li id="l${i}"><svg viewBox="0 0 34 34"><path id="c${i}" d="M5 18 L13 27 L29 7" pathLength="1"/></svg>${t}</li>`).join("");
-tl.fromTo("#recap",{clipPath:"inset(100% 0% 0% 0%)"},{clipPath:"inset(0% 0% 0% 0%)",duration:.5,ease:IN},38);
-tl.fromTo("#recap h2",{y:80},{y:0,duration:.55,ease:IN},38.05);
-[0,2,4,1,3,5].forEach((l,k)=>{const t=38.5+k*.25;
+$("#list").innerHTML=["Cermin & puff sekali","Tap-tap je, terus rata","Nampak sekata"].map((t,i)=>`<li id="l${i}"><svg viewBox="0 0 34 34"><path id="c${i}" d="M5 18 L13 27 L29 7" pathLength="1"/></svg>${t}</li>`).join("");
+tl.fromTo("#recap",{clipPath:"inset(100% 0% 0% 0%)"},{clipPath:"inset(0% 0% 0% 0%)",duration:.5,ease:IN},27);
+tl.fromTo("#pic",{scale:.3,rotation:-60},{scale:1,rotation:0,duration:.6,ease:"back.out(1.5)"},27.1);
+tl.fromTo("#recap h2",{y:60},{y:0,duration:.5,ease:IN},27.1);
+[0,1,2].forEach(l=>{const t=27.6+l*.3;
   tl.fromTo("#l"+l,{autoAlpha:0,x:-20},{autoAlpha:1,x:0,duration:.25,ease:"power3.out"},t);draw("#c"+l,t+.06,.25);});
-strip("#cta",41,0);
-tl.fromTo("#save",{scale:0,transformOrigin:"50% 50%"},{scale:1,duration:.3,ease:"back.out(2)"},41.2);
-tl.fromTo("#sv1",{clipPath:"inset(100% 0% 0% 0%)"},{clipPath:"inset(0% 0% 0% 0%)",duration:.35,ease:"power2.inOut"},41.5);
-[41.85,42.85].forEach(t=>tl.to("#save",{scale:1.2,duration:.12,yoyo:true,repeat:1},t));
-tl.set({}, {}, 44);
+strip("#cta",29,0);
+tl.fromTo("#save",{scale:0,transformOrigin:"50% 50%"},{scale:1,duration:.3,ease:"back.out(2)"},29.2);
+tl.fromTo("#sv1",{clipPath:"inset(100% 0% 0% 0%)"},{clipPath:"inset(0% 0% 0% 0%)",duration:.35,ease:"power2.inOut"},29.5);
+[29.85,30.85].forEach(t=>tl.to("#save",{scale:1.2,duration:.12,yoyo:true,repeat:1},t));
+tl.set({}, {}, 32);
 window.__timelines=window.__timelines||{};window.__timelines["grwm"]=tl;
 })();
 </script>
