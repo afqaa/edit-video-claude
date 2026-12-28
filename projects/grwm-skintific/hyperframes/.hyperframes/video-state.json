@@ -1,0 +1,76 @@
+{
+  "version": 1,
+  "historyId": "f4cdd982-9b5b-4434-abce-c514aa242343",
+  "currentRevision": "3074ad61-c5a6-4781-a680-f8b0905e6b74",
+  "pendingChanges": false,
+  "files": {
+    "assets/figtree-latin-wght-normal.woff2": {
+      "hash": "85d7f36bea5381fb9d47b8bf214dcac04a358c7f8676cb186cf0ecbc4ca3968f",
+      "content": "/root/.cache/hyperframes/history/f4cdd982-9b5b-4434-abce-c514aa242343/blobs/85/85d7f36bea5381fb9d47b8bf214dcac04a358c7f8676cb186cf0ecbc4ca3968f"
+    },
+    "assets/gsap.min.js": {
+      "hash": "3d1bea374ab1b703cc5c4105358eec63c4465efdc573931dc116e34a0a190c1b",
+      "content": "/root/.cache/hyperframes/history/f4cdd982-9b5b-4434-abce-c514aa242343/blobs/3d/3d1bea374ab1b703cc5c4105358eec63c4465efdc573931dc116e34a0a190c1b"
+    },
+    "assets/instrument-serif-latin-400-italic.woff2": {
+      "hash": "1390fab08978bbb86539e23ee56c5ce352d11527bf5d3e0d6807a3127801ccd0",
+      "content": "/root/.cache/hyperframes/history/f4cdd982-9b5b-4434-abce-c514aa242343/blobs/13/1390fab08978bbb86539e23ee56c5ce352d11527bf5d3e0d6807a3127801ccd0"
+    },
+    "assets/instrument-serif-latin-400-normal.woff2": {
+      "hash": "5a55045f93edca727a5641d3bc408ef0a181f730d3a69dbd904c5f82ad3edb9b",
+      "content": "/root/.cache/hyperframes/history/f4cdd982-9b5b-4434-abce-c514aa242343/blobs/5a/5a55045f93edca727a5641d3bc408ef0a181f730d3a69dbd904c5f82ad3edb9b"
+    },
+    "index.html": {
+      "hash": "7428c924563598b7691040b07f3cc7635b56a446023fa271079e0762764d0305",
+      "content": "/root/.cache/hyperframes/history/f4cdd982-9b5b-4434-abce-c514aa242343/blobs/74/7428c924563598b7691040b07f3cc7635b56a446023fa271079e0762764d0305"
+    },
+    "package-lock.json": {
+      "hash": "d5b9179e2dab31a0239942043a3d89c345bfc3b5ae9bdb12cd717337fe33db8f",
+      "content": "/root/.cache/hyperframes/history/f4cdd982-9b5b-4434-abce-c514aa242343/blobs/d5/d5b9179e2dab31a0239942043a3d89c345bfc3b5ae9bdb12cd717337fe33db8f"
+    },
+    "package.json": {
+      "hash": "81bae73e75e1ca0d9c1c91fc7ab0605e0aeebebb620c0ea524bb4875b8470056",
+      "content": "/root/.cache/hyperframes/history/f4cdd982-9b5b-4434-abce-c514aa242343/blobs/81/81bae73e75e1ca0d9c1c91fc7ab0605e0aeebebb620c0ea524bb4875b8470056"
+    }
+  },
+  "revisions": {
+    "3074ad61-c5a6-4781-a680-f8b0905e6b74": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1798433566675,
+      "endedAt": 1798433566676,
+      "files": {
+        "index.html": {
+          "before": "/root/.cache/hyperframes/history/f4cdd982-9b5b-4434-abce-c514aa242343/blobs/84/841ad0d562b9e1c6e420d87d8241960ce98139ce67c446658dbb458c9b7cb38d",
+          "after": "/root/.cache/hyperframes/history/f4cdd982-9b5b-4434-abce-c514aa242343/blobs/74/7428c924563598b7691040b07f3cc7635b56a446023fa271079e0762764d0305"
+        }
+      }
+    }
+  },
+  "checks": {
+    "latest": null,
+    "revisions": {},
+    "unversioned": []
+  },
+  "snapshots": {
+    "latest": null,
+    "revisions": {},
+    "unversioned": []
+  },
+  "renders": {
+    "latest": {
+      "id": "98005171-7f76-4159-b118-345ffa63faa9",
+      "completedAt": 1798433617134,
+      "output": "/home/user/edit-video-claude/projects/grwm-skintific/remotion/public/overlay.webm",
+      "status": "completed",
+      "revision": "3074ad61-c5a6-4781-a680-f8b0905e6b74"
+    },
+    "retainedRevisions": [
+      "3074ad61-c5a6-4781-a680-f8b0905e6b74"
+    ]
+  },
+  "pendingArtifactCleanup": []
+}

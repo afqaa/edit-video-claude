@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1080, height=1920">
+<title>GRWM overlay</title>
+<script src="assets/gsap.min.js"></script>
+<style>
+@font-face{font-family:"Instrument Serif";src:url(assets/instrument-serif-latin-400-normal.woff2) format("woff2");font-style:normal;font-weight:400}
+@font-face{font-family:"Instrument Serif";src:url(assets/instrument-serif-latin-400-italic.woff2) format("woff2");font-style:italic;font-weight:400}
+@font-face{font-family:"Figtree";src:url(assets/figtree-latin-wght-normal.woff2) format("woff2");font-weight:300 900}
+:root{--pink:#a90f63;--deep:#4a0a2e;--cream:#fff6f1;--lilac:#d9c3ea}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;background:transparent;overflow:hidden}
+#root{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:"Figtree",sans-serif;color:var(--cream)}
+.abs{position:absolute}
+.strip{display:block;width:max-content;overflow:hidden}
+.strip>span{display:block;white-space:nowrap}
+.pink{background:var(--pink);color:var(--cream)}
+.cream{background:var(--cream);color:var(--deep)}
+.serif{font-family:"Instrument Serif",serif;font-weight:400;letter-spacing:-.01em}
+/* Safe zone: x 64-940, y 250-1440 */
+.tag{left:64px;font-weight:700;font-size:38px;line-height:1;padding:17px 24px 18px}
+#hook{left:64px;top:262px}
+#hook .a{font-size:128px;line-height:1;padding:8px 32px 22px}
+#hook .b{font-size:44px;font-weight:650;line-height:1;padding:19px 32px 21px}
+.step{left:64px;bottom:510px}
+.step .t{font-size:112px;line-height:1;padding:4px 32px 20px}
+.step .d{font-size:40px;font-weight:600;line-height:1;padding:19px 32px 20px}
+.ticks{left:64px;top:1424px;width:560px;height:10px;display:flex;gap:8px}
+.ticks i{flex:1;background:rgba(255,246,241,.55);position:relative;overflow:hidden}
+.ticks b{position:absolute;inset:0;background:var(--pink);transform-origin:0 50%}
+.panel{left:0;top:0;width:1080px;height:1920px}
+.num{left:64px;top:600px;font-size:680px;line-height:.8;color:var(--cream)}
+.num{white-space:nowrap}
+.num em{font-style:normal;font-size:240px;color:var(--lilac);margin-left:14px}
+.num i{font-size:250px}
+.star{width:80px;height:80px}
+.star path{fill:var(--cream)}
+#recap{left:64px;top:1010px;width:800px;padding:36px 40px 38px}
+#recap h2{font-size:124px;line-height:.86;font-weight:400;color:var(--pink);margin-bottom:28px}
+#recap ul{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:16px 28px}
+#recap li{display:flex;align-items:center;gap:14px;font-size:36px;font-weight:600;line-height:1.1}
+#recap svg{width:34px;height:34px;flex:none}
+#recap svg path{fill:none;stroke:var(--pink);stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+#cta{left:64px;top:1364px;font-size:40px;font-weight:700;line-height:1;padding:19px 40px 20px}
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="grwm" data-width="1080" data-height="1920" data-start="0" data-duration="39">
+  <div class="abs tag strip pink" id="before" style="top:846px"><span>Sebelum</span></div>
+  <div class="abs tag strip cream" id="after" style="top:992px"><span>Selepas</span></div>
+  <div class="abs" id="hook">
+    <div class="strip pink a serif"><span>Makeup natural</span></div>
+    <div class="strip cream b"><span>6 langkah je, jom siap sama-sama</span></div>
+  </div>
+  <div id="steps"></div>
+  <div id="stars"></div>
+  <div class="abs cream" id="recap">
+    <h2 class="serif"><i>Dah siap!</i></h2>
+    <ul id="list"></ul>
+  </div>
+  <div class="abs strip pink" id="cta"><span>Save dulu, cuba nanti</span></div>
+  <div id="wipes"></div>
+</div>
+<script>
+(function(){
+const $=s=>document.querySelector(s);
+const STEPS=[
+ {at:4,end:12,t:"Cushion",d:"SKINTIFIC, tepuk rata satu muka"},
+ {at:12,end:16,t:"Lip liner",d:"Kemaskan garis bibir"},
+ {at:16,end:21,t:"Lip gloss",d:"Sapu, kemam, terus kilat"},
+ {at:21,end:25,t:"Bawah mata",d:"Lukis nipis guna berus kecil"},
+ {at:25,end:29,t:"Lentik bulu mata",d:"Kepit, tahan, lepas"},
+ {at:29,end:33,t:"Mascara",d:"Sapu ke atas, ikut lentik"}];
+$("#steps").innerHTML=STEPS.map((s,i)=>`<div class="abs step" id="s${i}"><div class="strip pink t serif"><span>${s.t}</span></div><div class="strip cream d"><span>${s.d}</span></div></div>`).join("")
+ +`<div class="abs ticks" id="ticks">${STEPS.map((_,i)=>`<i><b id="k${i}"></b></i>`).join("")}</div>`;
+const CUTS=STEPS.map(s=>s.at).concat(33);
+$("#wipes").innerHTML=CUTS.map((c,i)=>`<div class="abs panel" id="wc${i}" style="background:var(--lilac)"></div><div class="abs panel" id="wp${i}" style="background:var(--pink)"><div class="abs num serif" id="n${i}">${i<6?`${i+1}<em>/6</em>`:`<i>Hasilnya</i>`}</div></div>`).join("");
+$("#list").innerHTML=["Cushion","Bulu mata","Lip liner","Mascara","Lip gloss","Bawah mata"].map((t,i)=>`<li id="l${i}"><svg viewBox="0 0 34 34"><path id="c${i}" d="M5 18 L13 27 L29 7" stroke-dasharray="40"/></svg>${t}</li>`).join("");
+// kilauan: masa, x, y, saiz
+const ST=[[10.99,560,300,90],[11.1,700,420,56],[20.0,610,560,96],[20.12,190,640,60],[20.24,690,700,48],[28.0,620,330,84],[28.12,720,440,50],[32.5,600,300,70],[33.3,800,300,110],[33.45,880,440,64],[33.6,140,330,72],[35.0,850,640,60]];
+$("#stars").innerHTML=ST.map((s,i)=>`<svg class="abs star" id="x${i}" viewBox="0 0 100 100" style="left:${s[1]-s[3]/2}px;top:${s[2]-s[3]/2}px;width:${s[3]}px;height:${s[3]}px"><path d="M50 0 C54 34 66 46 100 50 C66 54 54 66 50 100 C46 66 34 54 0 50 C34 46 46 34 50 0Z"/></svg>`).join("");
+
+const tl=gsap.timeline({paused:true});
+const IN="expo.out",OUT="power3.in";
+const clip0="inset(0% 100% 0% 0%)",clip1="inset(0% 0% 0% 0%)",clip2="inset(0% 0% 0% 100%)";
+function strip(sel,a,b,dy){
+  tl.fromTo(sel,{clipPath:clip0},{clipPath:clip1,duration:.5,ease:IN},a);
+  tl.fromTo(sel+">span",{yPercent:dy||90},{yPercent:0,duration:.55,ease:IN},a+.06);
+  if(b)tl.to(sel,{clipPath:clip2,duration:.25,ease:OUT},b);
+}
+// frame pertama terus ada teks (thumbnail)
+tl.set("#before,#after",{clipPath:clip1},0);
+tl.fromTo("#before",{scale:1.18,transformOrigin:"0 100%"},{scale:1,duration:.35,ease:IN},0);
+tl.fromTo("#after",{scale:1.18,transformOrigin:"0 0"},{scale:1,duration:.35,ease:IN},.0);
+tl.to("#before,#after",{clipPath:clip2,duration:.2,ease:OUT},1.8);
+strip("#hook .a",2.0,3.72);strip("#hook .b",2.18,3.72);
+tl.fromTo("#ticks",{autoAlpha:0},{autoAlpha:1,duration:.01},4.0);
+tl.set("#ticks",{autoAlpha:0},33);
+STEPS.forEach((s,i)=>{
+  strip(`#s${i} .t`,s.at+.3,s.end-.3);strip(`#s${i} .d`,s.at+.46,s.end-.3);
+  tl.fromTo(`#k${i}`,{scaleX:0},{scaleX:1,duration:s.end-s.at,ease:"none"},s.at);
+});
+CUTS.forEach((c,i)=>{
+  for(const [id,d] of [[`#wc${i}`,0],[`#wp${i}`,.07]]){
+    tl.fromTo(id,{yPercent:101},{yPercent:0,duration:.2,ease:"power3.out"},c-.3+d);
+    tl.to(id,{yPercent:-101,duration:.3,ease:"power3.inOut"},c+.1+(id[2]==="c"?.07:0));
+  }
+  tl.fromTo(`#n${i}`,{y:260},{y:-60,duration:.6,ease:"power2.out"},c-.23);
+});
+ST.forEach((s,i)=>{
+  tl.fromTo("#x"+i,{scale:0,rotation:-40},{scale:1,rotation:0,duration:.22,ease:"back.out(2)"},s[0]);
+  tl.to("#x"+i,{scale:0,rotation:40,duration:.35,ease:"power2.in"},s[0]+.42);
+});
+tl.fromTo("#recap",{clipPath:"inset(100% 0% 0% 0%)"},{clipPath:"inset(0% 0% 0% 0%)",duration:.6,ease:IN},34.5);
+tl.fromTo("#recap h2",{y:80},{y:0,duration:.6,ease:IN},34.55);
+// susunan tanda ikut langkah sebenar
+[0,2,4,5,1,3].forEach((l,k)=>{const t=35+k*.25;
+  tl.fromTo("#l"+l,{autoAlpha:0,x:-20},{autoAlpha:1,x:0,duration:.25,ease:"power3.out"},t);
+  tl.fromTo("#c"+l,{strokeDashoffset:40},{strokeDashoffset:0,duration:.25,ease:"power2.out"},t+.06);});
+strip("#cta",36.75,0);
+tl.set({}, {}, 39);
+window.__timelines=window.__timelines||{};window.__timelines["grwm"]=tl;
+})();
+</script>
+</body>
+</html>
