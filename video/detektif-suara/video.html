@@ -53,11 +53,11 @@ function s1(u){const q=r('mulut',1)-.1,mi=r('misai',1)-.1,z=io((u-q)/.25),x=-500
  let c=line()+g(x,1000,1.05,Math.sin(u*3)*1.5+shake(u,mi,.3)*.15,org({hair:'abang',eye:u<q?(Math.sin(u*9)>0?1:-1):u<mi?0:Math.sin(u*14)>0?.9:-.9,m:talk?'cakap':'o',op:o,choc:1,brow:u>mi?-22:u>q?-10:0}));
  c=zoom(c,540,1060,1+z*.55);
  if(u>q+.25&&u<mi)c+=g(540,1185,back((u-q-.25)/.2)*(1+.04*Math.sin(u*14)),0,`<ellipse rx="250" ry="150" fill="none" stroke="${RED}" stroke-width="20"/>`);
- return c+(u<q?bub('Bukan aku!',620,610,u-r('bukan',1),-40)+tag('Suspek 1','Abang','#7fd0f5',u-.15):u<mi?T('Habis tu, coklat',290,128,'#fff',u-q)+T('kat mulut tu APA?!',425,122,'#ffd83a',u-q-.5):T('“Ini…',270,120,'#fff',u-mi)+T('MISAI!”',440,210,'#ffd83a',u-mi-Math.min(.8,V.misai.d*.45)))+inset('mulut',u,1)}
+ return c+(u<q?bub('Bukan! Bukan aku!',560,610,u-r('bukan',1),0)+tag('Suspek 1','Abang','#7fd0f5',u-.15):u<mi?T('Habis tu, coklat',290,128,'#fff',u-q)+T('kat mulut tu APA?!',425,122,'#ffd83a',u-q-.5):T('“Ini…',270,120,'#fff',u-mi)+T('MISAI!”',440,210,'#ffd83a',u-mi-Math.min(.8,V.misai.d*.45)))+inset('mulut',u,1)}
 function s2(u){const a=e('mak',2)+.05,k=io((u-a)/.5),q=r('sudu',2)-.1,o=lv('mak');
  let s=line()+g(1600-out(u/.35)*1080,1000,1.05,0,org({hair:'mak',tee:'#c76bb0',eye:u>a?.7:0,ey:u>a?-.4:0,m:o>0?'cakap':u>a?'sengih':'senyum',op:o,brow:u>a?14:0}));
  if(u>a)s+=g(860+shake(u,a+.45),2350-k*1000,1,10,re(-34,0,68,900,'#aab4b9',30)+re(-20,0,18,900,'#e9eef0',9)+el(0,-130,190,240,'#aab4b9')+el(-6,-136,168,216,'#dfe6e9')+pa('M-150-180C-120-330 110-340 140-190 170-70 90 30 0 40-100 30-170-80-150-180Z',CH)+ln('M-90-220Q-40-290 40-282',HI,16)+[[-50,-120],[50,-180],[20,-60]].map(([a,b],i)=>g(a,b,1,i*40,re(-44,-26,88,52,'#eab463',14)+re(-30,-14,60,10,'#b36c26',5))).join(''));
- return s+(u<q?bub('Mak rasa sikit je',480,600,u-r('mak',2),40)+tag('Suspek 2','Mak','#f4b6dc',u-.15):T('Itu bukan sudu,',290,128,'#fff',u-q)+T('itu PENYODOK!',440,160,'#ffd83a',u-q-V.sudu.d*.48))+inset('sudu',u,2)}
+ return s+(u<q?bub('Mak cuma rasa sikit saja',500,600,u-r('mak',2),20,68)+tag('Suspek 2','Mak','#f4b6dc',u-.15):T('Itu bukan sudu,',290,128,'#fff',u-q)+T('itu PENYODOK!',440,160,'#ffd83a',u-q-V.sudu.d*.48))+inset('sudu',u,2)}
 function s3(u){const q=r('kau',3)-.05,p=back((u-q)/.3),o=lv('nampak')+lv('kau');
  return zoom(line()+g(540,1900-out(u/.35)*820,1.12,0,kucing({eye:u<q-.5?(Math.sin(u*5)>0?.9:-.9):0,half:io((u-q+.45)/.2)*.95,paw:u>q?p:0,op:o})),540,1080,1+.16*io((u-q)/.2))+bub('Aku nampak semua',500,560,u-r('nampak',3),30)+(u<q?tag('Saksi','Kucing','#ffc46b',u-.15):T('KAU!',380,230,'#ffd83a',u-q))}
 function s4(u){
