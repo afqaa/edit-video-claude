@@ -7,6 +7,7 @@ Edit dan buat video pendek dengan Claude menggunakan [ContentSkills](https://git
 - [`contentskills/user.json`](contentskills/user.json): tetapan awak (nama, handle, jenama)
 - [`hook-ai/index.html`](hook-ai/index.html): pembantu AI untuk hook, skrip dan kapsyen TikTok (perlu dibuka sebagai artifact di claude.ai untuk guna AI)
 - [`video/sarapan/sarapan.mp4`](video/sarapan/sarapan.mp4): video TikTok siap; ubah teks dalam `video.html`, kemudian `node render.js sarapan.mp4` (perlu Playwright, FFmpeg dan numpy)
+- [`video/biskut-batik/biskut-batik.mp4`](video/biskut-batik/biskut-batik.mp4): iklan animasi Biskut Batik; `node render.js klip-asal.mp4 biskut-batik.mp4` (klip asal tidak disimpan di sini)
 
 ```bash
 ./setup-contentskills.sh

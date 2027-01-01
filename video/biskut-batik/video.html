@@ -1,0 +1,87 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bangers&display=swap">
+<style>body{margin:0;background:#f2cc2e;position:relative;width:1080px;height:1920px;overflow:hidden}img,svg{position:absolute;left:0;top:0;width:1080px;height:1920px;display:block}text{font-family:Bangers,sans-serif;text-anchor:middle}</style></head><body>
+<img id="v"><svg id="s" viewBox="0 0 1080 1920"></svg>
+<script>
+// Babak: A sudu (klip), B cerita biskut (animasi), C klip penuh + suara asal, D soalan penutup
+const A=1.75,C=6.25,CD=8,D=C+CD,DUR=17;
+const CH='#3a180b',C2='#5c2a14',HI='#9a5631',RED='#d4231c',INK='#2a1007';
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),io=x=>{x=cl(x);return x*x*(3-2*x)},out=x=>1-(1-cl(x))**3;
+const back=x=>{x=cl(x);return 1+2.9*(x-1)**3+1.9*(x-1)**2};
+const g=(x,y,s,r,c,o=1)=>o<=0?'':`<g opacity="${o}" transform="translate(${x} ${y}) rotate(${r}) scale(${s})">${c}</g>`;
+const ci=(x,y,r,f)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}"/>`,el=(x,y,a,b,f)=>`<ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}" fill="${f}"/>`;
+const pa=(d,f,e='')=>`<path d="${d}" fill="${f}" ${e}/>`,ln=(d,c,w)=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+// coklat meleleh dari atas
+const DR=[[60,95],[190,35],[320,120],[455,45],[590,70],[715,140],[850,40],[970,105],[1060,50]];
+function drip(y,t){let d=`M-40-60V${y}`,x=-40,h='';
+ DR.forEach(([cx,l],i)=>{const w=44,L=l+14*Math.sin(t*1.7+i*2);d+=`C${x+(cx-w-x)*.5} ${y-22} ${cx-w} ${y-18} ${cx-w} ${y+14}V${y+L-w}A${w} ${w} 0 0 0 ${cx+w} ${y+L-w}V${y+14}`;x=cx+w;h+=ln(`M${cx-20} ${y+2}V${y+L-50}`,HI,11)});
+ return pa(d+`C${x+10} ${y-18} 1120 ${y-22} 1120 ${y}V-60Z`,'#00000033','transform="translate(0 16)"')+pa(d+`C${x+10} ${y-18} 1120 ${y-22} 1120 ${y}V-60Z`,CH)+h}
+// teks
+const T=(l,y,z,c,t)=>{const k=back(t/.22);return t<=0?'':g(500,y,k,-3,`<text font-size="${z}" letter-spacing="3" fill="${RED}" stroke="${INK}" stroke-width="${z*.16}" stroke-linejoin="round" paint-order="stroke" transform="translate(0 9)">${l}</text><text font-size="${z}" letter-spacing="3" fill="${c}" stroke="${INK}" stroke-width="${z*.1}" stroke-linejoin="round" paint-order="stroke">${l}</text>`)};
+// biskut. m: senyum|o|sengih|gembira ; kx,ky arah mata ; cov coklat atas kepala 0..1
+function bis({m='senyum',kx=0,ky=0,cov=0,l=0,r=0,t=0,legs=1,blink=0}){let s='';
+ if(legs)s+=ln('M-62 165V262h-34M62 165V262h34',INK,20);
+ const arm=(d,a)=>ln(`M${d*172} 25Q${d*(250)} ${60-a*40} ${d*(255+a*10)} ${120-a*260}`,INK,20)+ci(d*(255+a*10),120-a*260,20,'#fff')+`<circle cx="${d*(255+a*10)}" cy="${120-a*260}" r="20" fill="none" stroke="${INK}" stroke-width="8"/>`;
+ s+=arm(-1,l)+arm(1,r);
+ for(let i=0;i<28;i++){const a=i*Math.PI/14;s+=ci(186*Math.cos(a),186*Math.sin(a),25,'#b36c26')}
+ s+=ci(0,0,190,'#b36c26')+ci(-3,-4,178,'#eab463')+`<circle cx="-3" cy="-4" r="152" fill="none" stroke="#d1923f" stroke-width="7"/>`;
+ for(let i=0;i<20;i++){const a=i*Math.PI/10+.15;s+=ci(165*Math.cos(a)-3,165*Math.sin(a)-4,5,'#a8621f')}
+ if(cov>0){const L=cov;s+=pa(`M-196 ${-40+40*L}C-206-150-110-216 0-216 110-216 206-150 196 ${-40+40*L}C194 ${20*L} 152 ${30*L} 150 ${-10-20*L}C146-82 96-84 92 ${-58+4*L}C90 ${-20+30*L} 52 ${-20+30*L} 48-60C40-104-20-104-26-72C-30 ${-40+30*L}-72 ${-40+26*L}-76-66C-90-104-130-80-132 ${-20+30*L}C-140 ${40*L}-190 ${40*L}-196 ${-40+40*L}Z`,CH)+ln('M-130-120Q-80-178-10-186',HI,13)}
+ const e=(x)=>blink?ln(`M${x-28} -8q28-30 56 0`,INK,13):el(x,-8,36,44,'#fff')+`<ellipse cx="${x}" cy="-8" rx="36" ry="44" fill="none" stroke="${INK}" stroke-width="7"/>`+ci(x+kx*15,-8+ky*19,20,INK)+ci(x+kx*15-7,-16+ky*19,7,'#fff');
+ s+=e(-58)+e(58)+el(-112,52,24,15,'#e8825a')+el(112,52,24,15,'#e8825a');
+ s+={senyum:ln('M-36 62Q0 96 36 62',INK,12),o:el(0,84,24,30,INK)+el(0,98,14,13,RED),sengih:pa('M-56 54H56Q50 124 0 124T-56 54Z',INK)+pa('M-30 104Q0 84 30 104 18 122 0 122T-30 104Z',RED)}[m];
+ return s}
+const umb=()=>ln('M0 40V300',INK,16)+pa('M-250 50C-250-110-130-190 0-190S250-110 250 50Q208 4 167 50 125 4 83 50 42 4 0 50-42 4-83 50-125 4-167 50-208 4-250 50Z',RED)+pa('M-83 50C-90-80-50-170 0-190 50-170 90-80 83 50 42 4 0 50-42 4-83 50Z','#f6ead2')+ln('M0-190v-28',INK,14);
+const rays=t=>{let s='';for(let i=0;i<14;i++){const a=i*Math.PI/7+t*.15,b=a+.22;s+=pa(`M540 1180L${540+1900*Math.cos(a)} ${1180+1900*Math.sin(a)}L${540+1900*Math.cos(b)} ${1180+1900*Math.sin(b)}Z`,'#f7d94f')}return s};
+const heart=(x,y,s,o)=>g(x,y,s,0,pa('M0 30C-60-10-34-52 0-24 34-52 60-10 0 30Z',RED),o);
+const TEXTY=[270,420];
+const two=(a,b,t,d=.3,z=132,z2=132)=>T(a,TEXTY[0],z,'#fff',t+.001)+T(b,TEXTY[1]+(z2-132)*.45,z2,'#ffd83a',t-d);
+function story(u){ // 4.5 saat
+ const S=(x,y)=>`transform="translate(${x} ${y})"`;let s=`<rect width="1080" height="1920" fill="#f2cc2e"/>`+rays(u)+el(540,1478,300,44,'#00000026');
+ const hit=1.75; // coklat sebenar sampai
+ const hop=u<.5?(1-back(u/.4))*500:0,sh=u>1.5&&u<2.2?Math.sin(u*70)*6:0;
+ const umbOn=u<hit?back((u-.45)/.25):1;
+ // titisan kecil
+ [[.35,500],[.95,300],[1.15,760],[1.35,560]].forEach(([a,x],i)=>{const k=(u-a)/.35;if(k>0&&k<1)s+=g(x,-60+k*(i?850:1010),1,0,pa('M0-60C12-20 34 0 34 24A34 34 0 0 1-34 24C-34 0-12-20 0-60Z',CH))});
+ const bl=io((u-2.3)/.4),cov=cl((u-hit-.1)/.5);
+ // aliran coklat
+ const sy=cl((u-hit)/.18),top=1000;
+ const bi=bis({m:u<hit-.25?'senyum':u<2.45?'o':'sengih',ky:u>.35&&u<2.45?-1:0,kx:0,cov,l:u>2.35?.75+.15*Math.sin(u*16):u>hit-.2?.8:0,r:u<hit+.05&&u>.45?.35:u>2.35?.75-.15*Math.sin(u*16):.8,blink:u>2.5,t:u});
+ const bounce=u>2.4?Math.abs(Math.sin((u-2.4)*8))*-34:0;
+ if(sy>0)s+=pa(`M420-20H660C640 300 ${598+6*Math.sin(u*9)} 500 592 ${-20+sy*(top+bounce+60)}H${488+6*Math.sin(u*9)}C482 500 440 300 420-20Z`,CH)+ln(`M500-20C520 300 524 500 522 ${Math.max(0,sy*(top-60+bounce))}`,HI,13);
+ if(u>2.4)for(let i=0;i<6;i++){const k=((u-2.4)*.8+i*.17)%1;s+=heart(200+i*136+Math.sin(i*9+u*3)*24,1380-k*620,1.1+.3*(i%2),u-2.4>i*.1?1-k:0)}
+ s+=g(540+sh,1215+hop+bounce,1,sh*.4,bi);
+ if(u<hit)s+=g(798-88*umbOn,1244-271*umbOn+hop,.95*umbOn,-18,umb());
+ else{const k=(u-hit)/.7;if(k<1)s+=g(710+k*700,973-500*k+700*k*k,.95,-18+k*420,umb())}
+ if(u<hit)s+=T('Biskut ni ingat',300,130,'#fff',u-.12)+T('nak hujan…',450,150,'#ffd83a',u-.5);
+ // banjir coklat naik
+ const f=io((u-3.45)/.75);
+ if(u>hit+.15)s+=T('Rupanya hujan',300,130,'#fff',u-hit-.15)+T('COKLAT!',512,210,'#ffd83a',u-hit-.55);
+ if(f>0){const y=2000-f*2250;let d=`M-20 1960V${y}`;for(let i=0;i<=12;i++){const x=i*92;d+=`Q${x-46} ${y+(i%2?70:-70)*Math.cos(u*9)} ${x} ${y}`}s+=pa(d+'L1120 1960Z',CH)+ln(`M60 ${y+150}q120-60 240 0M640 ${y+230}q150-60 300 0`,HI,15)}
+ return s}
+const PY=560;
+function over(t){
+ if(t<A){const u=t;return drip(PY,u)+two('Jangan tengok','kalau tengah lapar!',u+.5,.3,135,112)+g(140,1430,.62,8,bis({m:'o',kx:.8,ky:-.9,legs:0,l:.7,r:.7}))}
+ if(t<C)return story(t-A);
+ const u=t-C;let s='',y=PY;
+ if(u<.45)y=PY+(1-out(u/.45))*1900;
+ s+=drip(y,t);
+ const W=[[.0,1.62,'Teringin coklat','MELIMPAH?',.8,128,165],[1.62,3.34,'Biskut batik','EXTRA COKLAT',.75,142,142],[3.34,4.42,'Kampung','BITES',.4,150,165],[4.42,6.28,'Harganya memang','JACKPOT!',.85,120,178],[6.28,8,'Tekan pautan','DI BAWAH',.55,140,160]];
+ if(t<D){for(const w of W)if(u>=w[0]&&u<w[1])s+=two(w[2],w[3],u-w[0],w[4],w[5],w[6]);
+  // reaksi biskut
+  const inn=(a,b)=>back((u-a)/.3)*(1-io((u-b)/.2));
+  if(u>.5&&u<1.75)s+=g(-190+inn(.5,1.55)*300,1560,.62,10,bis({m:'o',kx:.9,ky:-.8,legs:0,l:.6,r:.6}));
+  if(u>2&&u<3.45)s+=g(-190+inn(2,3.25)*300,1560,.62,8+Math.sin(u*14)*5,bis({m:'sengih',cov:1,legs:0,blink:1,l:.7,r:.7}));
+  if(u>3.7&&u<5.45)s+=g(-190+inn(3.7,5.25)*315,1500,.62,-6,bis({m:'sengih',kx:.9,ky:-.9,cov:1,legs:0,l:.5,r:.9}))+[0,1,2].map(i=>{const k=((u-4)*.9+i*.33)%1;return u>4.1?heart(190+i*55,1330-k*200,.8,1-k):''}).join('');
+  if(u>5.27&&u<5.9)for(let i=0;i<16;i++){const k=(u-5.27)/.63,a=i*.39;s+=`<rect x="-12" y="-20" width="24" height="40" rx="4" fill="${['#fff',RED,'#ffd83a'][i%3]}" opacity="${1-k}" transform="translate(${500+Math.cos(a)*k*620} ${420+Math.sin(a)*k*420+k*k*300}) rotate(${i*50+k*400})"/>`}
+  if(u>6.9){const b=Math.abs(Math.sin(u*7))*26;s+=[300,500,700].map(x=>g(x,1845+b,1,0,pa('M-34-40H34V0H62L0 58-62 0H-34Z',RED,`stroke="#fff" stroke-width="9" stroke-linejoin="round"`),cl((u-6.9)*6))).join('')}
+ }else{const v=t-D,k=back(v/.35),b=Math.abs(Math.sin(v*6))*30;
+  s+=two('Kau kongsi','ke SOROK?',v,.35,150,175)+g(200,1480-b+(1-k)*700,.78,-6,bis({m:'sengih',kx:.3,ky:-.2,cov:1,legs:0,l:.6,r:.95,blink:v%1.3>1.15}))+
+  (v>.8?g(650,1500,back((v-.8)/.28),-3,`<rect x="-262" y="-66" width="524" height="122" rx="26" fill="#fff" stroke="${INK}" stroke-width="9"/><text y="27" font-size="76" letter-spacing="2" fill="${INK}">Jawab di komen</text>`):'')}
+ return s}
+window.DUR=DUR;
+window.render=async t=>{const f=t<A?84+Math.floor(t*24+.01):t<C?-1:Math.min(191,Math.floor((t-C)*24+.01));
+ const v=document.getElementById('v');
+ if(f>=0){v.src=`file://${window.FR}/${String(f+1).padStart(4,'0')}.jpg`;await v.decode()}
+ document.getElementById('s').innerHTML=over(t)};
+</script></body></html>
