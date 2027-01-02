@@ -1,0 +1,65 @@
+<!DOCTYPE html><meta charset=utf8><style>
+@font-face{font-family:L;src:url(node_modules/@fontsource/lilita-one/files/lilita-one-latin-400-normal.woff2)}
+@font-face{font-family:K;src:url(node_modules/@fontsource/kaushan-script/files/kaushan-script-latin-400-normal.woff2)}
+@font-face{font-family:P;src:url(node_modules/@fontsource/poppins/files/poppins-latin-700-normal.woff2)}
+*{margin:0;box-sizing:border-box}body{width:1080px;height:1920px;overflow:hidden;background:#2b120c;position:relative;font-family:L;color:#fff6e2}
+.s,.a{position:absolute}.s{inset:0;overflow:hidden;display:none}.c{left:0;width:1080px;text-align:center}
+.x{text-shadow:0 3px 0 #2b120c,0 6px 0 #2b120c,0 9px 0 #2b120c,0 12px 0 #2b120c;-webkit-text-stroke:14px #2b120c;paint-order:stroke fill;line-height:1}
+.pill{background:#e3a01a;border:7px solid #fff0c9;outline:7px solid #b8300f;border-radius:200px;color:#2b120c}
+.cut{filter:drop-shadow(0 38px 26px rgba(30,8,2,.55))}
+.pat{inset:-200px;background:#d63f17}
+</style><body>
+<div class=s id=s1><img class=a id=p1 src=slices.png><div class=a style="inset:0;background:linear-gradient(#2b120c 0,#2b120cf7 27%,#2b120c00 50%)"></div>
+<div class="a c" id=h1 style="top:270px;font:76px K">Kek tapak kuda<br>yang korang suka&hellip;</div>
+<div class="a c x" id=h2 style="top:500px;font-size:132px">ada perisa<br><span style="color:#ffc12e;font-size:230px">BARU!</span></div></div>
+<div class=s id=s2><div class="a pat"></div><canvas class=a id=rays width=1080 height=1920></canvas><canvas class=a id=n2 width=1080 height=1920></canvas>
+<div class="a pill" id=t0 style="left:230px;width:620px;top:250px;height:118px;font-size:72px;text-align:center;line-height:104px">Kek Tapak Kuda</div>
+<div class="a c x" id=t1 style="top:425px;font-size:196px">HAZELNUT</div>
+<div class="a c x" id=t2 style="top:615px;font-size:168px;color:#ffc12e">FERRERO</div>
+<div class="a c x" id=t3 style="top:780px;font-size:196px">CRUNCHY</div>
+<img class="a cut" id=c2 src=cut.png style="width:1060px;left:10px;top:960px"></div>
+<div class=s id=s3><div class=a id=b3 style="inset:0"></div><div class=a id=f3 style="left:70px;top:270px;width:940px;height:940px;border-radius:70px;overflow:hidden;border:10px solid #fff0c9"><img class=a id=p3 style="transform-origin:0 0"></div>
+<div class="a c x" id=w3 style="top:1235px;font-size:215px"></div></div>
+<div class=s id=s4><img class=a id=p4 src=slices.png><div class=a style="inset:0;background:linear-gradient(#2b120c 0,#2b120c 41%,#2b120c00 47%)"></div>
+<div class="a c x" id=q1 style="top:270px;font-size:150px">Potong.</div><div class="a c x" id=q2 style="top:425px;font-size:150px">Hidang.</div><div class="a c x" id=q3 style="top:580px;font-size:150px;color:#ffc12e">Habis licin!</div></div>
+<div class=s id=s5><div class="a pat" style="background:#e9a81f"></div><canvas class=a id=rays5 width=1080 height=1920></canvas>
+<div class="a c" id=e0 style="top:245px;font:80px K;color:#2b120c">Jom rasa yang baru</div>
+<div class="a c x" id=e1 style="top:375px;font-size:166px">KEK<br>TAPAK KUDA</div>
+<div class="a c" id=e2 style="top:765px;font-size:73px;color:#a52a0c">Hazelnut Ferrero Crunchy</div>
+<img class="a cut" id=c5 src=cut.png style="width:960px;left:60px;top:835px">
+<div class=a id=e3 style="left:190px;top:1390px;width:700px;height:160px;border-radius:90px;background:#c9340f;border:8px solid #fff0c9;box-shadow:0 14px 0 #7c1d06;font-size:84px;line-height:140px;text-align:center">Order sekarang</div></div>
+<canvas class=a id=fx width=1080 height=1920></canvas>
+<script>
+const $=i=>document.getElementById(i),cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),out=x=>1-(1-cl(x))**3,
+back=x=>{x=cl(x);return 1+2.4*(x-1)**3+1.4*(x-1)**2},R=i=>{let v=Math.sin(i*127.1+3)*43758.5;return v-Math.floor(v)};
+const pop=(e,t,t0,r=0)=>{let p=(t-t0)/.35;e.style.opacity=cl(p*5);e.style.transform=`scale(${.4+.6*back(p)}) rotate(${r}deg)`};
+const photo=(e,fx,fy,sx,sy,z)=>{e.style.width=1290*z+'px';e.style.left=sx-fx*z+'px';e.style.top=sy-fy*z+'px'};
+function rays(c,col,t){let g=c.getContext('2d');g.clearRect(0,0,1080,1920);g.fillStyle=col;for(let i=0;i<14;i++){let a=i*Math.PI/7+t*.12;g.beginPath();g.moveTo(540,1250);g.arc(540,1250,1900,a,a+Math.PI/14);g.fill()}}
+function nut(g,x,y,s,r,i){g.save();g.translate(x,y);g.rotate(r);let gr=g.createLinearGradient(-s,-s,s,s);gr.addColorStop(0,'#ffeec4');gr.addColorStop(.55,'#e8bf7d');gr.addColorStop(1,'#a8672c');g.fillStyle=gr;g.beginPath();
+ let n=7,q=[];for(let k=0;k<n;k++){let a=k/n*6.283,d=s*(.65+.45*R(i*9+k));q.push([Math.cos(a)*d,Math.sin(a)*d*.8])}
+ g.moveTo((q[0][0]+q[n-1][0])/2,(q[0][1]+q[n-1][1])/2);for(let k=0;k<n;k++){let b=q[(k+1)%n];g.quadraticCurveTo(...q[k],(q[k][0]+b[0])/2,(q[k][1]+b[1])/2)}g.fill();
+ if(i%2){g.strokeStyle='#8a4a1c';g.lineWidth=s*.2;g.lineCap='round';g.beginPath();g.moveTo(...q[0].map(v=>v*.72));g.quadraticCurveTo(q[1][0]*.9,q[1][1]*.9,q[2][0]*.72,q[2][1]*.72);g.stroke()}g.restore()}
+function burst(g,t,t0,cx,cy,n){let d=t-t0;if(d<0||d>1.5)return;for(let i=0;i<n;i++){let a=R(i)*6.283,v=500+R(i+50)*1100;nut(g,cx+Math.cos(a)*v*d,cy+Math.sin(a)*v*d-300*d+1500*d*d,14+R(i+9)*26,a+d*8*(R(i+4)-.5),i)}}
+// chocolate drip wipe: covers down then exits down, scene cut at centre
+function drip(g,t,tc){let d=(t-tc)/.36;if(Math.abs(d)>1)return;let lead=d<0?out(d+1):1,tail=d>0?d*d:0;
+ let gr=g.createLinearGradient(0,0,1080,0);gr.addColorStop(0,'#3a170e');gr.addColorStop(.4,'#5b2817');gr.addColorStop(1,'#34140c');g.fillStyle=gr;
+ let L=lead*2300-200,T=tail*2300-200,edge=(b,s)=>{let p=[];for(let i=0;i<=54;i++){let x=i*20,w=Math.sin(x*.011+s)*.5+Math.sin(x*.027+s*2)*.35+.5;p.push([x,b+Math.max(0,w)**2*190-60])}return p};
+ g.beginPath();(d>0?edge(T,2):[[0,-10],[1080,-10]]).forEach((p,i)=>g[i?'lineTo':'moveTo'](...p));(d<0?edge(L,0):[[0,1930],[1080,1930]]).reverse().forEach(p=>g.lineTo(...p));g.fill()}
+const C=[2.5,6.5,9.5,12];
+const W=[['COKLAT',500,520,1.75,'#d63f17'],['HAZELNUT',225,1085,2.35,'#e3a01a'],['CRUNCHY',680,580,.98,'#d63f17']];
+window.seek=t=>{let k=C.filter(c=>t>=c).length;for(let i=0;i<5;i++)$('s'+(i+1)).style.display=i==k?'block':'none';
+ let g=$('fx').getContext('2d');g.clearRect(0,0,1080,1920);
+ if(k==0){photo($('p1'),560,1285,540,1922,1.56+t*.05);$('h1').style.opacity=1;$('h1').style.transform=`translateY(${(1-out(t/.3))*40}px)`;pop($('h2'),t,1,-3)}
+ if(k==1){let u=t-2.5;rays($('rays'),'#e8551f',t);pop($('t0'),u,.25);pop($('t1'),u,.5,-2);pop($('t2'),u,1,-2);pop($('t3'),u,1.5,-2);
+  let p=back((u-.1)/.6);$('c2').style.transform=`translate(${(1-p)*-1200}px,${Math.sin(u*2.6)*12}px) rotate(${-16-(1-p)*40+u*1.5}deg)`;
+  let h=$('n2').getContext('2d');h.clearRect(0,0,1080,1920);for(let i=0;i<26;i++){let v=420+R(i)*480,y=((R(i+30)*2300+v*u)%2300)-200;if(y<v*u-100)nut(h,R(i+60)*1080,y,11+R(i+90)*20,u*3*(R(i)-.5)+i,i)}
+  burst(h,u,1.5,540,1250,34)}
+ if(k==2){let u=t-6.5,i=Math.min(2,Math.floor(u)),f=u-i,w=W[i];$('b3').style.background=w[4];let e=$('p3');e.src!=''&&0;if(!e.src)e.src='roll.png';
+  photo(e,w[1],w[2],460,460,w[3]*(1+f*.08));$('w3').textContent=w[0];$('w3').style.color=i==1?'#fff6e2':'#ffc12e';pop($('w3'),f,.05,-3);
+  let sh=i==2?Math.exp(-f*5)*18:0;$('f3').style.transform=`translate(${Math.sin(f*70)*sh}px,${Math.cos(f*60)*sh}px) scale(${.9+.1*back(f/.3)}) rotate(${[-2,2,-1.5][i]}deg)`;if(i==2)burst(g,f,.05,540,900,46)}
+ if(k==3){let u=t-9.5;photo($('p4'),690-u*12,1285,540,1922,.93+u*.022);pop($('q1'),u,.25,-2);pop($('q2'),u,.75,-2);pop($('q3'),u,1.25,-2)}
+ if(k==4){let u=t-12;rays($('rays5'),'#f2b93a',t);$('e0').style.opacity=cl((u-.2)*5);pop($('e1'),u,.3,-2);$('e2').style.opacity=cl((u-.75)*5);
+  $('c5').style.transform=`translateY(${(1-back((u-.5)/.5))*900+Math.sin(u*2.5)*10}px) rotate(-16deg)`;pop($('e3'),u,1);if(u>1.5)$('e3').style.transform=`scale(${1+.045*Math.abs(Math.sin((u-1.5)*Math.PI))})`;burst(g,u,1,540,1150,30)}
+ C.forEach(c=>drip(g,t,c))};
+$('p3').src='roll.png';
+</script>
